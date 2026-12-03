@@ -29,6 +29,7 @@ import {
   venceSegunPayPal,
 } from './logica.ts'
 import { limpiarNombre, limpiarPerfil } from './perfil.ts'
+import { deClave, limpiarNovedad, modelosPorFecha, novedadDeFila, opcionesRegalo, puedeBajarModelo } from './panel.ts'
 import { PREFIJO_PAQUETES, type PedidoPayPal, pagoCompleto, paqueteValido, precioPaquete, puedeBajarPaquete } from './paquetes.ts'
 
 const COOKIE = 'club_sesion'
@@ -113,7 +114,23 @@ async function api(req: Request, url: URL, env: Entorno): Promise<Response> {
       usuario: { id: u.id, correo: u.correo, nombre: u.nombre, admin: esAdmin(env, u.correo) },
       suscripcion: resumen(s),
       paquetes: await paquetesDe(env, u.id),
+      regalo: await regaloDe(env, u.id),
     })
+  }
+  if (ruta === '/api/panel' && metodo === 'GET') {
+    const u = await usuarioDe(req, env)
+    if (!u) return error('Inicia sesión primero.', 401)
+    return panel(env, u)
+  }
+  if (ruta === '/api/regalo' && metodo === 'POST') {
+    const u = await usuarioDe(req, env)
+    if (!u) return error('Inicia sesión primero.', 401)
+    const { modelo } = (await req.json().catch(() => ({}))) as { modelo?: string }
+    if (typeof modelo !== 'string' || !idValido(modelo)) return error('Elige un modelo.')
+    if (await regaloDe(env, u.id)) return error('Ya elegiste tu STL de regalo.', 409)
+    if (!opcionesRegalo(await idsDelClub(env), env.REGALOS).includes(modelo)) return error('Ese modelo no está entre los regalos.', 404)
+    await env.DB.prepare('INSERT OR IGNORE INTO regalos (usuario_id, modelo, fecha) VALUES (?, ?, ?)').bind(u.id, modelo, Date.now()).run()
+    return json({ ok: true, regalo: await regaloDe(env, u.id) })
   }
 
   let p = ruta.match(/^\/api\/paquetes\/([^/]+)\/archivos$/)
@@ -199,6 +216,22 @@ async function api(req: Request, url: URL, env: Entorno): Promise<Response> {
       const vence = d > 0 ? venceManual(previa?.vence ?? 0, d, ahora) : ahora
       await guardarSuscripcion(env, destino.id, { proveedor: previa?.proveedor === 'paypal' && d > 0 ? 'paypal' : 'manual', referencia: previa?.referencia ?? null, estado: d > 0 ? 'MANUAL' : 'CANCELADA', vence })
       return json({ ok: true, vence })
+    }
+    if (ruta === '/api/admin/novedad' && metodo === 'POST') {
+      // Promociones, combos y avisos de STL nuevos: salen en el panel de todos los usuarios.
+      const n = limpiarNovedad(await req.json().catch(() => null), Date.now())
+      if (typeof n === 'string') return error(n)
+      const id = nuevoId()
+      await env.DB.prepare('INSERT INTO novedades (id, tipo, titulo, texto, precio, antes, enlace, modelos, creado, vence) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+        .bind(id, n.tipo, n.titulo, n.texto, n.precio, n.antes, n.enlace, JSON.stringify(n.modelos), Date.now(), n.vence)
+        .run()
+      return json({ ok: true, id })
+    }
+    if (ruta === '/api/admin/novedad/borrar' && metodo === 'POST') {
+      const { id } = (await req.json().catch(() => ({}))) as { id?: string }
+      if (typeof id !== 'string') return error('Novedad no válida.')
+      await env.DB.prepare('DELETE FROM novedades WHERE id = ?').bind(id).run()
+      return json({ ok: true })
     }
     if (ruta === '/api/admin/paquete' && metodo === 'POST') {
       // Venta de un paquete pagado por transferencia, Deuna o PayPal: se le da (o se le quita) a la cuenta.
@@ -346,7 +379,7 @@ async function listarTodo(env: Entorno, prefijo: string) {
   return todos
 }
 
-async function modelosDelClub(env: Entorno) {
+async function idsDelClub(env: Entorno) {
   const ids: string[] = []
   let cursor: string | undefined
   do {
@@ -354,7 +387,50 @@ async function modelosDelClub(env: Entorno) {
     ids.push(...l.delimitedPrefixes.map((p) => p.slice(PREFIJO.length, -1)))
     cursor = l.truncated ? l.cursor : undefined
   } while (cursor)
-  return json({ modelos: ids }, 200)
+  return ids
+}
+
+const modelosDelClub = async (env: Entorno) => json({ modelos: await idsDelClub(env) }, 200)
+
+/* ── Panel de cada usuario ───────────────────────────────────── */
+
+/** El STL de regalo de la cuenta. Si aún no se aplicó la migración 0004, no rompe nada: null. */
+async function regaloDe(env: Entorno, usuarioId: string) {
+  try {
+    return await env.DB.prepare('SELECT modelo, fecha FROM regalos WHERE usuario_id = ?').bind(usuarioId).first<{ modelo: string; fecha: number }>()
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Todo lo del panel en una sola petición: sus descargas, sus compras, su
+ * regalo y lo nuevo (promociones, combos y STL). Marca la visita para que la
+ * próxima vez se vea qué es nuevo desde entonces.
+ */
+async function panel(env: Entorno, u: Usuario) {
+  const ahora = Date.now()
+  const [descargas, total, compras, regalo, novedades, objetos, visto] = await Promise.all([
+    env.DB.prepare('SELECT clave, fecha FROM descargas WHERE usuario_id = ? ORDER BY fecha DESC LIMIT 60').bind(u.id).all<{ clave: string; fecha: number }>(),
+    env.DB.prepare('SELECT COUNT(*) AS n FROM descargas WHERE usuario_id = ?').bind(u.id).first<{ n: number }>(),
+    env.DB.prepare('SELECT paquete, fecha FROM compras WHERE usuario_id = ? ORDER BY fecha DESC').bind(u.id).all<{ paquete: string; fecha: number }>().catch(() => ({ results: [] })),
+    regaloDe(env, u.id),
+    env.DB.prepare('SELECT * FROM novedades WHERE vence IS NULL OR vence > ? ORDER BY creado DESC LIMIT 40').bind(ahora).all().catch(() => ({ results: [] })),
+    listarTodo(env, PREFIJO),
+    env.DB.prepare('SELECT visto FROM usuarios WHERE id = ?').bind(u.id).first<{ visto: number | null }>().catch(() => null),
+  ])
+  await env.DB.prepare('UPDATE usuarios SET visto = ? WHERE id = ?').bind(ahora, u.id).run().catch(() => {})
+  const delClub = [...new Set(objetos.map((o) => o.key.slice(PREFIJO.length).split('/')[0]).filter(Boolean))]
+  return json({
+    descargas: (descargas.results ?? []).map((d) => ({ ...deClave(d.clave), fecha: d.fecha })),
+    totalDescargas: total?.n ?? 0,
+    compras: compras.results ?? [],
+    regalo,
+    opcionesRegalo: regalo ? [] : opcionesRegalo(delClub, env.REGALOS),
+    novedades: ((novedades.results ?? []) as Record<string, unknown>[]).map(novedadDeFila),
+    nuevos: modelosPorFecha(objetos, PREFIJO),
+    visto: visto?.visto ?? null,
+  })
 }
 
 async function descargar(req: Request, env: Entorno, id: string, nombre: string) {
@@ -363,7 +439,9 @@ async function descargar(req: Request, env: Entorno, id: string, nombre: string)
   if (!u) return error('Inicia sesión para descargar.', 401)
   let s = await suscripcionDe(env, u.id)
   if (s && s.vence <= Date.now() && s.proveedor === 'paypal' && s.referencia) s = await sincronizarPayPal(env, u.id, s.referencia).catch(() => s)
-  if (!s || s.vence <= Date.now()) return error('Tu suscripción no está activa.', 402)
+  const regalo = await regaloDe(env, u.id)
+  if (!puedeBajarModelo(id, regalo?.modelo ?? null, !!s && s.vence > Date.now()))
+    return error(regalo ? 'Tu suscripción no está activa. Tu STL de regalo sí lo puedes bajar.' : 'Tu suscripción no está activa.', 402)
 
   return entregar(env, u.id, `${PREFIJO}${id}/${nombre}`, nombre)
 }

@@ -62,4 +62,6 @@ export interface Entorno {
   /** Correos de administrador separados por comas. */
   ADMIN_CORREOS?: string
   WHATSAPP?: string
+  /** Ids del catálogo, separados por comas, que se pueden elegir como STL de regalo. Vacío = cualquiera del Club. */
+  REGALOS?: string
 }

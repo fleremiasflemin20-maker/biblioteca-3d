@@ -13,9 +13,10 @@ import { ExplicacionKit, PROMO_KIT } from './components/KitPintura'
 import { ModoManos } from './components/ModoManos'
 import { Inicio, useInicio } from './components/Inicio'
 import { Musica } from './components/Musica'
-import { BotonClub, PanelClub } from './components/Club'
+import { BotonClub, BotonCuenta, PanelClub } from './components/Club'
+import { MiPanel } from './components/MiPanel'
 import { SeccionPaquetes } from './components/Paquetes'
-import { abrirClub, iniciarClub } from './lib/club'
+import { abrirClub, abrirPanel, iniciarClub } from './lib/club'
 import { Avisos, PanelLogros } from './components/Trofeos'
 import { CATALOGO, CATEGORIAS, CORREO, REDES, WHATSAPP, type Modelo3D } from './lib/catalogo'
 import { PISTAS } from './lib/musica'
@@ -78,10 +79,11 @@ export default function App() {
   }, [])
   // El Club Flemin solo existe donde corre el Worker (Cloudflare); en GitHub Pages se esconde solo.
   useEffect(() => {
-    iniciarClub()
     // Enlace directo para compartir: …/#club abre la explicación del Club.
-    if (location.hash === '#club') abrirClub('info')
-    const alCambiar = () => location.hash === '#club' && abrirClub('info')
+    // …/#mi-panel abre el panel del usuario (o el registro, si no ha entrado).
+    const porHash = () => (location.hash === '#club' ? abrirClub('info') : location.hash === '#mi-panel' && abrirPanel())
+    iniciarClub().then(porHash)
+    const alCambiar = porHash
     window.addEventListener('hashchange', alCambiar)
     return () => window.removeEventListener('hashchange', alCambiar)
   }, [])
@@ -232,7 +234,8 @@ export default function App() {
             </label>
           </form>
 
-          <div className="ml-auto flex shrink-0 items-center gap-2 xl:ml-0">
+          {/* En el celular los botones no caben: la fila se desliza en vez de ensanchar la página. */}
+          <div className="sin-barra ml-auto flex max-w-full shrink-0 items-center gap-2 overflow-x-auto xl:ml-0">
             {import.meta.env.DEV && (
               <button type="button" onClick={() => setSubiendo(true)} className="btn-juego !px-3">
                 <Plus size={16} /> <span className="hidden lg:inline">Subir</span>
@@ -240,6 +243,7 @@ export default function App() {
             )}
             {/* Club Flemin: lo primero de la barra, para que se vea en cualquier pantalla. */}
             <BotonClub />
+            <BotonCuenta />
             {/* La OVA propia: un tomo de manga con los personajes de la Biblioteca. */}
             <a href={enlaceOva()} className="btn-juego !px-3.5" title="Leer la OVA «La Incursión»">
               <BookOpen size={16} /> <span className="hidden md:inline">OVA</span>
@@ -638,6 +642,7 @@ export default function App() {
       )}
       {subiendo && <Subir onCerrar={() => setSubiendo(false)} />}
       <PanelClub />
+      <MiPanel onFicha={verFicha} />
       {logros && <PanelLogros onCerrar={() => setLogros(false)} />}
       {inicio.ver && <Inicio onEntrar={inicio.cerrar} />}
       <Avisos />
