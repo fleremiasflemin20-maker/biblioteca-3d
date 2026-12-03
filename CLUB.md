@@ -84,3 +84,19 @@ npm run club:local     # http://localhost:8787, con base de datos y R2 locales
   Lo más seguro es que el Club tenga diseños propios y piezas útiles.
 - El cliente cancela la renovación desde su cuenta de PayPal; sigue descargando hasta el final
   del mes pagado.
+
+## Registro gratis y Mi panel
+
+- **Registro gratis:** cualquiera crea su cuenta sin pagar y entra a **Mi panel** (botón
+  «Regístrate gratis» / «Mi panel» en la cabecera, o el enlace directo `/#mi-panel`).
+- **1 STL de regalo:** al registrarse elige un modelo del Club y puede bajarlo para siempre,
+  aunque no tenga la suscripción. Por defecto se puede elegir cualquier modelo con archivos en
+  R2; para limitarlo, pon en `wrangler.jsonc` → `vars` → `REGALOS` los ids separados por comas.
+- **Mi panel** (el mismo para todos, con los datos de cada uno): resumen, sus descargas (con
+  botón para volver a bajar), sus compras (Club y paquetes), y novedades: promociones,
+  STL nuevos (salen solos al subir archivos a R2) y combos.
+- **Publicar promociones y combos:** entra con tu cuenta de administrador → Mi panel →
+  Novedades → «Publicar en…». Pones título, precio, precio anterior, días que dura y los
+  modelos del catálogo. Sin enlace, el botón «Lo quiero» abre WhatsApp con el pedido escrito.
+- **Antes de desplegar** hay que aplicar la migración nueva una vez:
+  `npx wrangler d1 migrations apply biblioteca-3d-club --remote`

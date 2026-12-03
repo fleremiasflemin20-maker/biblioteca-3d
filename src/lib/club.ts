@@ -27,6 +27,12 @@ type Estado = {
   paquetes: Set<string>
   panel: boolean
   pestana: PestanaClub
+  /** El STL que eligió de regalo al registrarse (lo puede bajar aunque no tenga el Club). */
+  regalo: { modelo: string; fecha: number } | null
+  /** El panel "Mi cuenta" a pantalla completa. */
+  miPanel: boolean
+  /** Recién registrado: el panel abre con la bienvenida y el regalo. */
+  bienvenida: boolean
 }
 
 export type PestanaClub = 'info' | 'cuenta'
@@ -34,7 +40,7 @@ export type PestanaClub = 'info' | 'cuenta'
 export const PRECIO_CLUB = '9.99'
 const CONFIG_BASE: ConfigClub = { precio: PRECIO_CLUB, paypal: null, whatsapp: '593979523040' }
 
-let estado: Estado = { cargado: false, disponible: false, config: CONFIG_BASE, usuario: null, suscripcion: null, modelos: new Set(), paquetes: new Set(), panel: false, pestana: 'info' }
+let estado: Estado = { cargado: false, disponible: false, config: CONFIG_BASE, usuario: null, suscripcion: null, modelos: new Set(), paquetes: new Set(), panel: false, pestana: 'info', regalo: null, miPanel: false, bienvenida: false }
 const oyentes = new Set<() => void>()
 const cambiar = (parcial: Partial<Estado>) => {
   estado = { ...estado, ...parcial }
@@ -56,6 +62,13 @@ export const abrirClub = (pestana?: PestanaClub) =>
 export const verPestana = (pestana: PestanaClub) => cambiar({ pestana })
 export const cerrarClub = () => cambiar({ panel: false })
 
+/** El panel de cada usuario: sin sesión abre el registro gratis del Club. */
+export const abrirPanel = () => (estado.usuario ? cambiar({ miPanel: true, panel: false }) : cambiar({ panel: true, pestana: 'cuenta' }))
+export const cerrarPanel = () => {
+  cambiar({ miPanel: false, bienvenida: false })
+  if (location.hash === '#mi-panel') history.replaceState(null, '', location.pathname + location.search)
+}
+
 export async function pedir<T>(ruta: string, cuerpo?: unknown): Promise<T> {
   const r = await fetch(`${API}${ruta}`, {
     method: cuerpo === undefined ? 'GET' : 'POST',
@@ -72,17 +85,18 @@ export async function pedir<T>(ruta: string, cuerpo?: unknown): Promise<T> {
 /** Vuelve a preguntar quién soy (tras entrar, salir o pagar). */
 export async function refrescarUsuario() {
   try {
-    const yo = await pedir<{ usuario: UsuarioClub | null; suscripcion?: Suscripcion; paquetes?: string[] }>('/yo')
-    cambiar({ usuario: yo.usuario, suscripcion: yo.suscripcion ?? null, paquetes: new Set(yo.paquetes ?? []) })
+    const yo = await pedir<{ usuario: UsuarioClub | null; suscripcion?: Suscripcion; paquetes?: string[]; regalo?: { modelo: string; fecha: number } | null }>('/yo')
+    cambiar({ usuario: yo.usuario, suscripcion: yo.suscripcion ?? null, paquetes: new Set(yo.paquetes ?? []), regalo: yo.regalo ?? null })
+    if (!yo.usuario) cambiar({ miPanel: false })
   } catch {
-    cambiar({ usuario: null, suscripcion: null, paquetes: new Set() })
+    cambiar({ usuario: null, suscripcion: null, paquetes: new Set(), regalo: null, miPanel: false })
   }
 }
 
-let iniciado = false
-export async function iniciarClub() {
-  if (iniciado) return
-  iniciado = true
+let inicio: Promise<void> | null = null
+/** Pregunta una sola vez por el Club; las demás llamadas esperan a esa misma respuesta. */
+export const iniciarClub = () => (inicio ??= cargarClub())
+async function cargarClub() {
   try {
     const config = await pedir<ConfigClub>('/club/config')
     cambiar({ config, disponible: true })
@@ -100,7 +114,11 @@ export async function iniciarClub() {
 }
 
 export const entrar = (correo: string, clave: string) => pedir('/entrar', { correo, clave }).then(refrescarUsuario)
-export const crearCuenta = (datos: { correo: string; clave: string; nombre: string; perfil: Perfil }) => pedir('/registro', datos).then(refrescarUsuario)
+/** Al crear la cuenta se abre su panel con la bienvenida y el STL de regalo. */
+export const crearCuenta = (datos: { correo: string; clave: string; nombre: string; perfil: Perfil }) =>
+  pedir('/registro', datos)
+    .then(refrescarUsuario)
+    .then(() => cambiar({ panel: false, miPanel: true, bienvenida: true }))
 export const salir = () => pedir('/salir', {}).then(refrescarUsuario)
 export const confirmarPayPal = (subscriptionID: string) => pedir('/paypal/confirmar', { subscriptionID }).then(refrescarUsuario)
 
@@ -118,3 +136,34 @@ export const tienePaquete = (e: { paquetes: Set<string>; suscripcion: Suscripcio
 
 export const fecha = (ms: number) => new Date(ms).toLocaleDateString('es-EC', { day: 'numeric', month: 'long', year: 'numeric' })
 export const megas = (b: number) => (b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`)
+
+/* ── Panel de cada usuario ────────────────────────────────────── */
+export type TipoNovedad = 'promo' | 'combo' | 'stl'
+export type Novedad = {
+  id: string
+  tipo: TipoNovedad
+  titulo: string
+  texto: string | null
+  precio: string | null
+  antes: string | null
+  enlace: string | null
+  modelos: string[]
+  creado: number
+  vence: number | null
+}
+export type DatosPanel = {
+  descargas: { tipo: 'modelo' | 'paquete'; id: string; archivo: string; fecha: number }[]
+  totalDescargas: number
+  compras: { paquete: string; fecha: number }[]
+  regalo: { modelo: string; fecha: number } | null
+  opcionesRegalo: string[]
+  novedades: Novedad[]
+  nuevos: { id: string; fecha: number }[]
+  visto: number | null
+}
+export const datosPanel = () => pedir<DatosPanel>('/panel')
+export const elegirRegalo = (modelo: string) => pedir('/regalo', { modelo }).then(refrescarUsuario)
+export const publicarNovedad = (n: Record<string, unknown>) => pedir<{ id: string }>('/admin/novedad', n)
+export const borrarNovedad = (id: string) => pedir('/admin/novedad/borrar', { id })
+/** ¿Puede bajar los archivos de este modelo? Con el Club, todos; sin él, su regalo. */
+export const puedeBajar = (e: { suscripcion: Suscripcion | null; regalo: { modelo: string } | null }, id: string) => !!e.suscripcion?.activa || e.regalo?.modelo === id

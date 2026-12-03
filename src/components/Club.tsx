@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, Crown, Download, KeyRound, Lock, LogOut, MessageCircle, ShieldCheck, Sparkles, X } from 'lucide-react'
+import { Check, Crown, Download, Gift, KeyRound, LayoutDashboard, Lock, LogOut, MessageCircle, ShieldCheck, Sparkles, X } from 'lucide-react'
 import {
   abrirClub,
+  abrirPanel,
   archivosDe,
   cerrarClub,
   confirmarPayPal,
@@ -9,6 +10,7 @@ import {
   fecha,
   megas,
   pedir,
+  puedeBajar,
   salir,
   useClub,
   type ArchivoClub,
@@ -44,8 +46,26 @@ export function BotonClub() {
   )
 }
 
+/** Junto al Club: "Regístrate gratis" (con el STL de regalo) o, con sesión, el acceso a Mi panel. */
+export function BotonCuenta() {
+  const club = useClub()
+  if (!club.disponible) return null
+  const u = club.usuario
+  const iniciales = u ? (u.nombre ?? u.correo).split(/\s+/).slice(0, 2).map((p) => p[0]?.toUpperCase()).join('') : ''
+  return u ? (
+    <button type="button" onClick={abrirPanel} className="btn-juego shrink-0 !pl-1.5 !pr-3.5" title="Mi panel: descargas, compras y novedades">
+      <span className="hexagono grid h-7 w-8 place-items-center bg-gradient-to-br from-[#FFC23D] to-[#FF2D8A] font-flemin text-[11px] text-[#1a1033]">{iniciales}</span>
+      <span className="hidden sm:inline">Mi panel</span>
+    </button>
+  ) : (
+    <button type="button" onClick={() => abrirClub('cuenta')} className="btn-juego shrink-0 !px-3.5" title="Crea tu cuenta gratis y llévate un STL de regalo">
+      <Gift size={16} className="text-[#3BE0A0]" /> <span className="hidden sm:inline">Regístrate gratis</span>
+    </button>
+  )
+}
+
 const PASOS = [
-  { n: '1', titulo: 'Crea tu cuenta', texto: 'Solo tu correo y una contraseña.' },
+  { n: '1', titulo: 'Crea tu cuenta gratis', texto: 'Con tu correo. Te regalamos un STL y tu propio panel.' },
   { n: '2', titulo: 'Activa el Club', texto: 'Con PayPal o tarjeta, o por transferencia y Deuna por WhatsApp.' },
   { n: '3', titulo: 'Descarga e imprime', texto: 'Abre cualquier modelo y baja sus archivos cuantas veces quieras.' },
 ]
@@ -242,6 +262,10 @@ function Cuenta({ usuario, config }: { usuario: UsuarioClub; config: ConfigClub 
         </div>
       )}
 
+      <button type="button" onClick={abrirPanel} className="btn-juego !h-12 w-full !text-[13px]">
+        <LayoutDashboard size={17} /> Abrir mi panel: descargas, compras y novedades
+      </button>
+
       {usuario.admin && <Admin />}
 
       <CambiarClave />
@@ -334,7 +358,7 @@ type Socio = { correo: string; nombre: string | null; perfil: Perfil | null; cre
 const nombreDe = (lista: readonly { id: string; nombre: string }[], id: string) => lista.find((x) => x.id === id)?.nombre ?? id
 
 /** Cambiar la contraseña (por ejemplo, la provisional que se dio al crear la cuenta). */
-function CambiarClave() {
+export function CambiarClave() {
   const [abierto, setAbierto] = useState(false)
   const [actual, setActual] = useState('')
   const [nueva, setNueva] = useState('')
@@ -412,7 +436,7 @@ function Gustos({ socios }: { socios: Socio[] }) {
 }
 
 /** Panel del administrador: activar a mano a quien pagó por transferencia. */
-function Admin() {
+export function Admin() {
   const [socios, setSocios] = useState<Socio[]>([])
   const [correo, setCorreo] = useState('')
   const [dias, setDias] = useState(30)
@@ -542,12 +566,13 @@ export function ArchivosClub({ id }: { id: string }) {
   }, [id, enClub])
 
   if (!enClub || !archivos || archivos.length === 0) return null
-  const activa = club.suscripcion?.activa
+  const activa = puedeBajar(club, id)
+  const esRegalo = !club.suscripcion?.activa && club.regalo?.modelo === id
 
   return (
     <div className="corte-sm bg-gradient-to-br from-[#FF6A13]/15 via-[#FF2D8A]/10 to-transparent p-3.5 ring-1 ring-inset ring-[#FFC23D]/35">
       <p className="mb-2 flex items-center gap-2 font-chakra text-[12px] font-bold uppercase tracking-[0.2em] text-[#FFC23D]">
-        <Crown size={14} /> Archivos de impresión · Club Flemin
+        <Crown size={14} /> Archivos de impresión · {esRegalo ? 'tu regalo' : 'Club Flemin'}
       </p>
       {!activa && <p className="mb-2 text-[12.5px] leading-snug text-white/60">Descárgalos con la suscripción mensual del Club.</p>}
       <ul className="flex flex-col gap-1.5">

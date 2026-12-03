@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { ArrowLeft, ArrowRight, Check, Eye, EyeOff, Heart, Lock, Mail, MapPin, MessageCircle, Printer, Sparkles, User } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, Eye, EyeOff, Gift, Heart, Lock, Mail, MapPin, MessageCircle, Printer, Sparkles, User } from 'lucide-react'
 import { crearCuenta, entrar, useClub } from '../lib/club'
 import { IMPRESIONES, IMPRESORAS, NIVELES, UNIVERSOS, USOS, type Perfil } from '../../worker/perfil.ts'
 
@@ -146,8 +146,14 @@ function Registro({ alEntrar }: { alEntrar: () => void }) {
       {paso === 0 && (
         <div className="entra flex flex-col gap-3">
           <div>
-            <p className="font-flemin text-xl leading-tight">Bienvenido al Club</p>
-            <p className="mt-1 text-[13.5px] leading-snug text-white/60">Crea tu cuenta en un minuto. Después eliges cómo pagar.</p>
+            <p className="font-flemin text-xl leading-tight">Crea tu cuenta gratis</p>
+            <p className="mt-1 text-[13.5px] leading-snug text-white/60">En un minuto tienes acceso a toda la Biblioteca y tu propio panel.</p>
+          </div>
+          <div className="flex items-center gap-3 bg-gradient-to-r from-[#3BE0A0]/15 to-transparent p-3 ring-1 ring-inset ring-[#3BE0A0]/40">
+            <Gift size={22} className="shrink-0 text-[#3BE0A0]" />
+            <p className="text-[13px] leading-snug text-white/85">
+              <b>Regalo de bienvenida:</b> al registrarte eliges <b>1 STL gratis</b> para descargar e imprimir.
+            </p>
           </div>
           <Campo icono={<User size={17} />}>
             <input required maxLength={60} autoComplete="name" placeholder="¿Cómo te llamas?" value={nombre} onChange={(e) => setNombre(e.target.value)} className={campo} />
@@ -268,7 +274,9 @@ function Registro({ alEntrar }: { alEntrar: () => void }) {
               Continuar <ArrowRight size={17} />
             </>
           ) : (
-            'Crear mi cuenta'
+            <>
+              <Gift size={17} /> Crear mi cuenta y elegir mi regalo
+            </>
           )}
         </button>
       </div>
