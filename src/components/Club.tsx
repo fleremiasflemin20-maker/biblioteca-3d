@@ -66,7 +66,7 @@ export function BotonCuenta() {
 
 const PASOS = [
   { n: '1', titulo: 'Crea tu cuenta gratis', texto: 'Con tu correo. Te regalamos un STL y tu propio panel.' },
-  { n: '2', titulo: 'Activa el Club', texto: 'Con PayPal o tarjeta, o por transferencia y Deuna por WhatsApp.' },
+  { n: '2', titulo: 'Si quieres, activa el Club', texto: 'Es opcional. Con PayPal o tarjeta, o por transferencia y Deuna por WhatsApp.' },
   { n: '3', titulo: 'Descarga e imprime', texto: 'Abre cualquier modelo y baja sus archivos cuantas veces quieras.' },
 ]
 
@@ -90,7 +90,7 @@ export function PanelClub() {
   const { precio } = club.config
   const pestanas: { id: PestanaClub; nombre: string }[] = [
     { id: 'info', nombre: '¿Qué es el Club?' },
-    { id: 'cuenta', nombre: club.usuario ? 'Mi cuenta' : 'Unirme' },
+    { id: 'cuenta', nombre: club.usuario ? 'Mi cuenta' : 'Cuenta gratis' },
   ]
 
   return (
@@ -130,9 +130,11 @@ export function PanelClub() {
             <Explicacion precio={precio} />
           ) : (
             <>
-              <p className="bg-gradient-to-b from-[#FFE08A] to-[#FF8A2F] bg-clip-text font-flemin text-5xl leading-none text-transparent">
-                {precio} USD<span className="font-chakra text-lg text-white/60"> /mes</span>
-              </p>
+              {club.usuario && (
+                <p className="bg-gradient-to-b from-[#FFE08A] to-[#FF8A2F] bg-clip-text font-flemin text-5xl leading-none text-transparent">
+                  {precio} USD<span className="font-chakra text-lg text-white/60"> /mes</span>
+                </p>
+              )}
               {!club.disponible ? (
                 <SinServidor config={club.config} />
               ) : !club.usuario ? (
@@ -164,6 +166,8 @@ function Explicacion({ precio }: { precio: string }) {
         </p>
       </div>
 
+      <Comparacion precio={precio} />
+
       <ul className="flex flex-col gap-2">
         {INCLUYE.map((t) => (
           <li key={t} className="flex gap-2.5 text-[14px] leading-snug text-white/85">
@@ -190,9 +194,42 @@ function Explicacion({ precio }: { precio: string }) {
       </ol>
 
       <button type="button" onClick={() => verPestana('cuenta')} className="btn-juego btn-fuego !h-14 w-full !text-[15px]">
-        <Crown size={18} /> {club.suscripcion?.activa ? 'Ver mi cuenta' : club.usuario ? 'Activar mi suscripción' : 'Únete al Club'}
+        <Crown size={18} /> {club.suscripcion?.activa ? 'Ver mi cuenta' : club.usuario ? 'Activar mi suscripción' : 'Crear mi cuenta gratis'}
       </button>
       <p className="text-center text-[11.5px] text-white/40">Archivos para uso personal. No se permite revenderlos ni compartirlos.</p>
+    </div>
+  )
+}
+
+/** Cuenta gratis y Club, lado a lado: registrarse no obliga a suscribirse. */
+function Comparacion({ precio }: { precio: string }) {
+  const filas: { texto: string; gratis: boolean; club: boolean }[] = [
+    { texto: '1 STL de regalo', gratis: true, club: true },
+    { texto: 'Tu panel: novedades, promociones y compras', gratis: true, club: true },
+    { texto: 'Descargar los demás STL y 3MF', gratis: false, club: true },
+    { texto: 'Todos los paquetes sin pagarlos aparte', gratis: false, club: true },
+  ]
+  return (
+    <div className="ring-1 ring-inset ring-white/12">
+      <div className="grid grid-cols-[minmax(0,1fr)_76px_76px] items-end gap-2 border-b border-white/10 bg-white/[0.04] px-3 py-2.5 font-chakra text-[11px] font-bold uppercase tracking-[0.14em]">
+        <span className="text-white/50">¿Qué incluye?</span>
+        <span className="text-center text-[#3BE0A0]">
+          Cuenta gratis<span className="block text-[10px] text-white/45">0 USD</span>
+        </span>
+        <span className="text-center text-[#FFC23D]">
+          Club<span className="block text-[10px] text-white/45">{precio}/mes</span>
+        </span>
+      </div>
+      {filas.map((f) => (
+        <div key={f.texto} className="grid grid-cols-[minmax(0,1fr)_76px_76px] items-center gap-2 border-b border-white/[0.06] px-3 py-2 text-[13px] last:border-b-0">
+          <span className="text-white/80">{f.texto}</span>
+          <span className="grid place-items-center">{f.gratis ? <Check size={17} className="text-[#3BE0A0]" /> : <X size={15} className="text-white/25" />}</span>
+          <span className="grid place-items-center">{f.club ? <Check size={17} className="text-[#FFC23D]" /> : <X size={15} className="text-white/25" />}</span>
+        </div>
+      ))}
+      <p className="bg-white/[0.03] px-3 py-2 text-[12px] leading-snug text-white/55">
+        Registrarte es gratis y no te obliga a nada. El Club es opcional: te suscribes solo si quieres descargar más.
+      </p>
     </div>
   )
 }

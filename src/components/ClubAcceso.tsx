@@ -147,12 +147,12 @@ function Registro({ alEntrar }: { alEntrar: () => void }) {
         <div className="entra flex flex-col gap-3">
           <div>
             <p className="font-flemin text-xl leading-tight">Crea tu cuenta gratis</p>
-            <p className="mt-1 text-[13.5px] leading-snug text-white/60">En un minuto tienes acceso a toda la Biblioteca y tu propio panel.</p>
+            <p className="mt-1 text-[13.5px] leading-snug text-white/60">Gratis y sin compromiso. No es la suscripción: el Club es aparte y opcional.</p>
           </div>
           <div className="flex items-center gap-3 bg-gradient-to-r from-[#3BE0A0]/15 to-transparent p-3 ring-1 ring-inset ring-[#3BE0A0]/40">
             <Gift size={22} className="shrink-0 text-[#3BE0A0]" />
             <p className="text-[13px] leading-snug text-white/85">
-              <b>Regalo de bienvenida:</b> al registrarte eliges <b>1 STL gratis</b> para descargar e imprimir.
+              <b>Tu cuenta gratis incluye:</b> <b>1 STL de regalo</b> para descargar e imprimir, y tu panel para ver novedades y hacer compras.
             </p>
           </div>
           <Campo icono={<User size={17} />}>
@@ -287,7 +287,7 @@ function Registro({ alEntrar }: { alEntrar: () => void }) {
       )}
 
       <p className="border-t border-white/10 pt-3 text-center text-[13px] text-white/55">
-        ¿Ya eres parte del Club?{' '}
+        ¿Ya tienes cuenta?{' '}
         <button type="button" onClick={alEntrar} className="font-semibold text-[#FFC23D] underline-offset-4 hover:underline">
           Inicia sesión
         </button>
