@@ -254,7 +254,7 @@ function Resumen({ datos, socio, ir, irFicha, recargar }: { datos: DatosPanel; s
           <p className="font-chakra text-[11px] font-bold uppercase tracking-[0.3em] text-[#FFC23D]">Cuenta creada</p>
           <p className="mt-1 font-flemin text-[clamp(1.4rem,3vw,2rem)] leading-tight">Bienvenido a la Biblioteca, {(club.usuario?.nombre ?? '').split(' ')[0]}</p>
           <p className="mt-1 max-w-2xl text-[14px] leading-relaxed text-white/75">
-            Ya tienes acceso a toda la plataforma: visor 3D, paquetes, kits para pintar, la OVA y tu panel. Y como regalo de bienvenida, <b>elige un STL gratis</b> aquí abajo.
+            Tu cuenta gratis incluye <b>1 STL de regalo</b> (elígelo aquí abajo) y este panel, donde ves las novedades y haces tus compras. Las demás descargas son del Club, que es <b>opcional</b>: te suscribes solo si quieres.
           </p>
         </div>
       )}
@@ -274,11 +274,11 @@ function Resumen({ datos, socio, ir, irFicha, recargar }: { datos: DatosPanel; s
           <p className="relative mt-2 max-w-lg text-[14px] leading-relaxed text-white/65">
             {socio
               ? `Descargas ilimitadas de todos los STL, 3MF y paquetes hasta el ${fecha(club.suscripcion!.vence!)}.`
-              : 'Navega toda la Biblioteca y baja tu STL de regalo. Con el Club descargas todo, sin límite.'}
+              : 'Incluye tu STL de regalo y este panel con novedades y compras. No incluye otras descargas: esas son del Club, opcional, si algún día lo quieres.'}
           </p>
           {!socio && (
             <button type="button" onClick={() => abrirClub('cuenta')} className="btn-juego btn-fuego relative mt-4 !px-5">
-              <Crown size={16} /> Activar el Club · {club.config.precio} USD/mes
+              <Crown size={16} /> Opcional: Club · {club.config.precio} USD/mes
             </button>
           )}
         </div>
