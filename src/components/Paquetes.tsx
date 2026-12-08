@@ -30,6 +30,8 @@ export type Paquete = {
   fotos: string[]
   /** Enlace de pago con tarjeta desde cualquier país (Payhip, Gumroad, Lemon Squeezy…). Vacío = no se muestra. */
   pagoInternacional?: string
+  /** Piezas del paquete que también se venden ya impresas (precio en USD, se piden por WhatsApp). */
+  impresas?: { pieza: string; precio: string }[]
 }
 
 export const PAQUETES = datos as Paquete[]
@@ -147,6 +149,7 @@ function FichaPaquete({ paquete: p, onCerrar }: { paquete: Paquete; onCerrar: ()
           </p>
 
           {mio ? <Archivos id={p.id} /> : <Comprar paquete={p} />}
+          {p.impresas && p.impresas.length > 0 && <PedirImpresa paquete={p} />}
         </div>
       </div>
     </div>
@@ -187,6 +190,28 @@ function Archivos({ id }: { id: string }) {
       {archivos && archivos.length > 1 && (
         <p className="mt-2 text-[11.5px] leading-snug text-white/45">Baja todas las partes a la misma carpeta y abre la primera con 7-Zip o WinRAR: se juntan solas.</p>
       )}
+    </div>
+  )
+}
+
+function PedirImpresa({ paquete: p }: { paquete: Paquete }) {
+  const club = useClub()
+  const pedir = (pieza: string, precio: string) =>
+    `https://wa.me/${club.config.whatsapp}?text=${encodeURIComponent(`Hola, quiero la pieza impresa "${pieza}" (${precio} USD) del ${p.nombre}`)}`
+  return (
+    <div className="flex flex-col gap-2 border-t border-white/10 pt-4">
+      <p className="font-chakra text-[12px] font-semibold uppercase tracking-[0.2em]" style={{ color: p.color }}>
+        ¿No tienes impresora? Te la imprimimos
+      </p>
+      {p.impresas!.map((i) => (
+        <a key={i.pieza} href={pedir(i.pieza, i.precio)} target="_blank" rel="noreferrer" className="btn-juego !h-auto min-h-11 w-full !justify-between gap-3 !whitespace-normal !py-2 text-left !text-[12px] !tracking-[0.06em] normal-case">
+          <span className="flex items-center gap-2">
+            <MessageCircle size={15} /> {i.pieza}
+          </span>
+          <span className="shrink-0 font-flemin text-[17px]">{i.precio} USD</span>
+        </a>
+      ))}
+      <p className="text-[11.5px] leading-snug text-white/45">Impreso a color en Ecuador. Escríbenos por WhatsApp para colores, tamaño y envío.</p>
     </div>
   )
 }
