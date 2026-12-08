@@ -33,6 +33,8 @@ export type Paquete = {
   pagoInternacional?: string
   /** Piezas del paquete que también se venden ya impresas (precio en USD, se piden por WhatsApp). */
   impresas?: { pieza: string; precio: string }[]
+  /** Texto en lugar de "N modelos" (p. ej. "2 tamaños · 10 piezas"). */
+  cuenta?: string
 }
 
 export const PAQUETES = datos as Paquete[]
@@ -81,7 +83,7 @@ export function SeccionPaquetes() {
                     </p>
                     <h3 className="mt-1 font-flemin text-[26px] leading-tight">{p.nombre}</h3>
                     <p className="mt-1 font-chakra text-[13px] uppercase tracking-wider text-white/55">
-                      {p.modelos} modelos · {p.peso}
+                      {p.cuenta ?? `${p.modelos} modelos`} · {p.peso}
                     </p>
                   </div>
                   <span className={`btn-juego shrink-0 ${mio ? '' : 'btn-fuego'}`}>
@@ -146,7 +148,7 @@ function FichaPaquete({ paquete: p, onCerrar }: { paquete: Paquete; onCerrar: ()
           </div>
           <p className="leading-relaxed text-white/70">{p.descripcion}</p>
           <p className="flex items-center gap-2 font-chakra text-[13px] uppercase tracking-wider text-white/55">
-            <Images size={15} /> {p.modelos} modelos · {p.peso} · descarga digital
+            <Images size={15} /> {p.cuenta ?? `${p.modelos} modelos`} · {p.peso} · descarga digital
           </p>
 
           {mio ? <Archivos id={p.id} /> : p.precio ? <Comprar paquete={p} /> : <PrecioInterno paquete={p} />}
@@ -199,14 +201,14 @@ function Archivos({ id }: { id: string }) {
 function PrecioInterno({ paquete: p }: { paquete: Paquete }) {
   const club = useClub()
   const canales = [
-    { id: 'whatsapp', nombre: 'WhatsApp', Icono: MessageCircle, url: `https://wa.me/${club.config.whatsapp}?text=${encodeURIComponent(`Hola, quiero información y precio del ${p.nombre} de la Biblioteca 3D`)}` },
+    { id: 'whatsapp', nombre: 'WhatsApp', Icono: MessageCircle, url: `https://wa.me/${club.config.whatsapp}?text=${encodeURIComponent(`Hola, quiero información y precio de ${p.nombre} de la Biblioteca 3D`)}` },
     { id: 'instagram', nombre: 'Instagram', Icono: Camera, url: INSTAGRAM ? `https://ig.me/m/${INSTAGRAM}` : 'https://www.instagram.com/' },
     { id: 'telegram', nombre: 'Telegram', Icono: Send, url: `https://t.me/${TELEGRAM}` },
   ]
   return (
     <div className="flex flex-col gap-2">
       <p className="font-flemin text-[24px] leading-none">Precio por interno</p>
-      <p className="text-[13px] text-white/60">Escríbenos y te pasamos el precio y los detalles de cada tamaño.</p>
+      <p className="text-[13px] text-white/60">Escríbenos y te pasamos el precio, ya sea de los archivos para imprimir o de la pieza ya impresa.</p>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
         {canales.map(({ id, nombre, Icono, url }) => (
           <a key={id} href={url} target="_blank" rel="noreferrer" className={`btn-juego !h-12 w-full ${id === 'whatsapp' ? 'btn-fuego' : ''}`}>
