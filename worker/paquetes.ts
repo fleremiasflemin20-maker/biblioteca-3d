@@ -8,6 +8,9 @@
 export const PRECIOS: Record<string, string> = {
   'dragon-ball-z-01': '2.50',
   'gta-vi-01': '2.50',
+  'gta-vi-02': '3.00',
+  // Precio por interno (se cotiza por WhatsApp): no se cobra por PayPal, solo se da a mano.
+  'wolverine-01': '',
 }
 
 export const PREFIJO_PAQUETES = 'paquetes/'

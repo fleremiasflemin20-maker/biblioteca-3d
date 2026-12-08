@@ -100,6 +100,7 @@ async function cargarClub() {
   try {
     const config = await pedir<ConfigClub>('/club/config')
     cambiar({ config, disponible: true })
+    contarVisita()
     await Promise.all([
       refrescarUsuario(),
       pedir<{ modelos: string[] }>('/club/modelos')
@@ -167,3 +168,22 @@ export const publicarNovedad = (n: Record<string, unknown>) => pedir<{ id: strin
 export const borrarNovedad = (id: string) => pedir('/admin/novedad/borrar', { id })
 /** ¿Puede bajar los archivos de este modelo? Con el Club, todos; sin él, su regalo. */
 export const puedeBajar = (e: { suscripcion: Suscripcion | null; regalo: { modelo: string } | null }, id: string) => !!e.suscripcion?.activa || e.regalo?.modelo === id
+
+/* ── Panel de control del administrador ───────────────────────── */
+
+/** Una visita por navegador y día, sin datos de quién (para el panel de control). */
+function contarVisita() {
+  try {
+    const hoy = new Date().toISOString().slice(0, 10)
+    if (localStorage.getItem('visita-dia') === hoy) return
+    localStorage.setItem('visita-dia', hoy)
+  } catch {
+    /* sin almacenamiento: se cuenta igual */
+  }
+  pedir('/visita', {}).catch(() => {})
+}
+
+/** Pulsó "pagar" (Club o un paquete): queda apuntado como interesado en el panel de control. */
+export const avisarSolicitud = (tipo: 'club' | `paquete:${string}`, medio: 'transferencia' | 'paypal') => {
+  if (estado.usuario) pedir('/solicitud', { tipo, medio }).catch(() => {})
+}

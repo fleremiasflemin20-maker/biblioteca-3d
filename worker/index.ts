@@ -30,6 +30,7 @@ import {
 } from './logica.ts'
 import { limpiarNombre, limpiarPerfil } from './perfil.ts'
 import { deClave, limpiarNovedad, modelosPorFecha, novedadDeFila, opcionesRegalo, puedeBajarModelo } from './panel.ts'
+import { diaEcuador, medioValido, tipoSolicitud } from './control.ts'
 import { PREFIJO_PAQUETES, type PedidoPayPal, pagoCompleto, paqueteValido, precioPaquete, puedeBajarPaquete } from './paquetes.ts'
 
 const COOKIE = 'club_sesion'
@@ -108,6 +109,7 @@ async function api(req: Request, url: URL, env: Entorno): Promise<Response> {
   if (ruta === '/api/yo' && metodo === 'GET') {
     const u = await usuarioDe(req, env)
     if (!u) return json({ usuario: null })
+    await marcarIngreso(env, u.id, false)
     let s = await suscripcionDe(env, u.id)
     if (s && s.proveedor === 'paypal' && s.referencia && s.vence < Date.now()) s = (await sincronizarPayPal(env, u.id, s.referencia).catch(() => null)) ?? s
     return json({
@@ -131,6 +133,28 @@ async function api(req: Request, url: URL, env: Entorno): Promise<Response> {
     if (!opcionesRegalo(await idsDelClub(env), env.REGALOS).includes(modelo)) return error('Ese modelo no está entre los regalos.', 404)
     await env.DB.prepare('INSERT OR IGNORE INTO regalos (usuario_id, modelo, fecha) VALUES (?, ?, ?)').bind(u.id, modelo, Date.now()).run()
     return json({ ok: true, regalo: await regaloDe(env, u.id) })
+  }
+
+  if (ruta === '/api/visita' && metodo === 'POST') {
+    // Un navegador avisa una vez al día (lo controla la web). Solo se cuenta, no se guarda nada de quién.
+    await env.DB.prepare('INSERT INTO visitas (dia, n) VALUES (?, 1) ON CONFLICT (dia) DO UPDATE SET n = n + 1').bind(diaEcuador(Date.now())).run().catch(() => {})
+    return json({ ok: true })
+  }
+  if (ruta === '/api/solicitud' && metodo === 'POST') {
+    // Pulsó "pagar" (Club o paquete): queda apuntado para el panel de control.
+    const u = await usuarioDe(req, env)
+    if (!u) return error('Inicia sesión primero.', 401)
+    const { tipo, medio } = (await req.json().catch(() => ({}))) as { tipo?: unknown; medio?: unknown }
+    const t = tipoSolicitud(tipo)
+    if (!t || !medioValido(medio)) return error('Solicitud no válida.')
+    await env.DB.prepare(
+      `INSERT INTO solicitudes (usuario_id, tipo, medio, fecha) VALUES (?, ?, ?, ?)
+       ON CONFLICT (usuario_id, tipo) DO UPDATE SET medio = excluded.medio, fecha = excluded.fecha, veces = veces + 1`,
+    )
+      .bind(u.id, t, medio, Date.now())
+      .run()
+      .catch(() => {})
+    return json({ ok: true })
   }
 
   let p = ruta.match(/^\/api\/paquetes\/([^/]+)\/archivos$/)
@@ -203,6 +227,16 @@ async function api(req: Request, url: URL, env: Entorno): Promise<Response> {
         return { ...r, perfil }
       })
       return json({ socios })
+    }
+    if (ruta === '/api/admin/control' && metodo === 'GET') return control(env)
+    if (ruta === '/api/admin/solicitud/descartar' && metodo === 'POST') {
+      const { correo, tipo } = (await req.json().catch(() => ({}))) as { correo?: string; tipo?: unknown }
+      const t = tipoSolicitud(tipo)
+      if (!t) return error('Solicitud no válida.')
+      await env.DB.prepare('UPDATE solicitudes SET descartada = ? WHERE tipo = ? AND usuario_id = (SELECT id FROM usuarios WHERE correo = ?)')
+        .bind(Date.now(), t, normalizarCorreo(correo))
+        .run()
+      return json({ ok: true })
     }
     if (ruta === '/api/admin/activar' && metodo === 'POST') {
       const { correo, dias } = (await req.json().catch(() => ({}))) as { correo?: string; dias?: number }
@@ -290,7 +324,24 @@ async function iniciarSesion(env: Entorno, url: URL, usuarioId: string) {
     env.DB.prepare('INSERT INTO sesiones (token, usuario_id, expira) VALUES (?, ?, ?)').bind(await hashToken(token), usuarioId, ahora + DURACION_SESION),
     env.DB.prepare('DELETE FROM sesiones WHERE expira < ?').bind(ahora),
   ])
+  await marcarIngreso(env, usuarioId, true)
   return json({ ok: true }, 200, { 'set-cookie': cookieSesion(token, url) })
+}
+
+/**
+ * Apunta cuándo entró por última vez. Al iniciar sesión siempre; al volver a la
+ * web con la sesión abierta, como mucho una vez cada 30 minutos. Si aún no se
+ * aplicó la migración 0005, no hace nada.
+ */
+async function marcarIngreso(env: Entorno, usuarioId: string, nuevo: boolean) {
+  const ahora = Date.now()
+  await env.DB.prepare(
+    `UPDATE usuarios SET ultimo_ingreso = ?, ingresos = ingresos + 1
+      WHERE id = ? AND (? OR ultimo_ingreso IS NULL OR ultimo_ingreso < ?)`,
+  )
+    .bind(ahora, usuarioId, nuevo ? 1 : 0, ahora - 30 * 60_000)
+    .run()
+    .catch(() => {})
 }
 
 async function usuarioDe(req: Request, env: Entorno): Promise<Usuario | null> {
@@ -392,6 +443,91 @@ async function idsDelClub(env: Entorno) {
 
 const modelosDelClub = async (env: Entorno) => json({ modelos: await idsDelClub(env) }, 200)
 
+/* ── Panel de control del administrador ──────────────────────── */
+
+/**
+ * Todas las cuentas con lo que hace falta para el panel de control (/#admin):
+ * cuándo entraron, qué pidieron, qué pagaron; más las visitas por día y los
+ * intentos fallidos de entrar.
+ */
+async function control(env: Entorno) {
+  const ahora = Date.now()
+  const vacio = { results: [] as Record<string, unknown>[] }
+  const [usuarios, compras, solicitudes, regalos, visitas, fallidos] = await Promise.all([
+    env.DB.prepare(
+      `SELECT u.id, u.correo, u.nombre, u.perfil, u.creado, u.visto, u.ultimo_ingreso, u.ingresos, s.proveedor, s.estado, s.vence,
+              (SELECT COUNT(*) FROM descargas d WHERE d.usuario_id = u.id) AS descargas
+         FROM usuarios u LEFT JOIN suscripciones s ON s.usuario_id = u.id
+        ORDER BY u.creado DESC LIMIT 2000`,
+    )
+      .all()
+      .catch(() =>
+        // Sin la migración 0005 todavía: lo mismo, sin las columnas nuevas.
+        env.DB.prepare(
+          `SELECT u.id, u.correo, u.nombre, u.perfil, u.creado, NULL AS visto, NULL AS ultimo_ingreso, 0 AS ingresos, s.proveedor, s.estado, s.vence,
+                  (SELECT COUNT(*) FROM descargas d WHERE d.usuario_id = u.id) AS descargas
+             FROM usuarios u LEFT JOIN suscripciones s ON s.usuario_id = u.id
+            ORDER BY u.creado DESC LIMIT 2000`,
+        ).all(),
+      ),
+    env.DB.prepare('SELECT usuario_id, paquete, fecha FROM compras').all().catch(() => vacio),
+    env.DB.prepare('SELECT usuario_id, tipo, medio, fecha, veces, descartada FROM solicitudes').all().catch(() => vacio),
+    env.DB.prepare('SELECT usuario_id, modelo FROM regalos').all().catch(() => vacio),
+    env.DB.prepare('SELECT dia, n FROM visitas ORDER BY dia DESC LIMIT 30').all().catch(() => vacio),
+    env.DB.prepare(
+      `SELECT i.correo, COUNT(*) AS veces, MAX(i.fecha) AS ultima, EXISTS (SELECT 1 FROM usuarios u WHERE u.correo = i.correo) AS tieneCuenta
+         FROM intentos i WHERE i.fecha > ? GROUP BY i.correo ORDER BY ultima DESC LIMIT 50`,
+    )
+      .bind(ahora - 86_400_000)
+      .all()
+      .catch(() => vacio),
+  ])
+  const porUsuario = <T,>(filas: Record<string, unknown>[], f: (r: Record<string, unknown>) => T) => {
+    const m = new Map<string, T[]>()
+    for (const r of filas) {
+      const id = String(r.usuario_id)
+      m.set(id, [...(m.get(id) ?? []), f(r)])
+    }
+    return m
+  }
+  const c = porUsuario(compras.results as Record<string, unknown>[], (r) => String(r.paquete))
+  const sol = porUsuario(solicitudes.results as Record<string, unknown>[], (r) => ({
+    tipo: String(r.tipo),
+    medio: String(r.medio),
+    fecha: Number(r.fecha),
+    veces: Number(r.veces ?? 1),
+    descartada: r.descartada == null ? null : Number(r.descartada),
+  }))
+  const reg = new Map((regalos.results as Record<string, unknown>[]).map((r) => [String(r.usuario_id), String(r.modelo)]))
+  const cuentas = (usuarios.results as Record<string, unknown>[]).map((r) => {
+    let perfil = null
+    try {
+      perfil = r.perfil ? JSON.parse(String(r.perfil)) : null
+    } catch {
+      /* perfil dañado: se ignora */
+    }
+    const id = String(r.id)
+    return {
+      id,
+      correo: String(r.correo),
+      nombre: (r.nombre as string | null) ?? null,
+      perfil,
+      creado: Number(r.creado),
+      visto: r.visto == null ? null : Number(r.visto),
+      ultimo_ingreso: r.ultimo_ingreso == null ? null : Number(r.ultimo_ingreso),
+      ingresos: Number(r.ingresos ?? 0),
+      proveedor: (r.proveedor as string | null) ?? null,
+      estado: (r.estado as string | null) ?? null,
+      vence: r.vence == null ? null : Number(r.vence),
+      descargas: Number(r.descargas ?? 0),
+      compras: c.get(id) ?? [],
+      solicitudes: sol.get(id) ?? [],
+      regalo: reg.get(id) ?? null,
+    }
+  })
+  return json({ ahora, cuentas, visitas: visitas.results, fallidos: fallidos.results })
+}
+
 /* ── Panel de cada usuario ───────────────────────────────────── */
 
 /** El STL de regalo de la cuenta. Si aún no se aplicó la migración 0004, no rompe nada: null. */
@@ -467,6 +603,7 @@ async function descargarPaquete(req: Request, env: Entorno, paquete: string, nom
 
 /** Crea el pedido de PayPal (pago único). custom_id liga el pago a esta cuenta y a este paquete. */
 async function ordenPayPal(env: Entorno, usuarioId: string, paquete: string) {
+  if (!precioPaquete(paquete)) return error('Este paquete se cotiza por WhatsApp.', 400)
   const r = await fetch(`${basePayPal(env)}/v2/checkout/orders`, {
     method: 'POST',
     headers: { authorization: `Bearer ${await tokenPayPal(env)}`, 'content-type': 'application/json' },
