@@ -95,5 +95,27 @@
         "precio": "10"
       }
     ]
+  },
+  {
+    "id": "wolverine-01",
+    "nombre": "Wolverine · Estatua de colección",
+    "lema": "Garras fuera, en dos tamaños",
+    "precio": "",
+    "descripcion": "Estatua de Wolverine con su traje clásico y la máscara de orejas, saltando sobre una roca con el logo de los X-Men. Viene en dos tamaños: 166 mm de alto para escritorio y 444 mm para vitrina. Cada tamaño trae 10 piezas para imprimir por separado y armar: cabeza, torso, piernas, manos, botas y base en tres partes. También te la imprimimos nosotros.",
+    "modelos": 2,
+    "peso": "526 MB",
+    "color": "#FFC400",
+    "fotos": [
+      "paquetes/wolverine-01/01.webp",
+      "paquetes/wolverine-01/02.webp",
+      "paquetes/wolverine-01/03.webp",
+      "paquetes/wolverine-01/04.webp",
+      "paquetes/wolverine-01/05.webp",
+      "paquetes/wolverine-01/06.webp",
+      "paquetes/wolverine-01/07.webp",
+      "paquetes/wolverine-01/08.webp"
+    ],
+    "pagoInternacional": "",
+    "cuenta": "2 tamaños · 10 piezas c/u"
   }
 ]
