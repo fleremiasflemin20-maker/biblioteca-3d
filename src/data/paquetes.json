@@ -57,7 +57,7 @@
     "nombre": "Paquete GTA VI 02 · Neon City",
     "lema": "Los más pedidos de Vice City",
     "precio": "3.00",
-    "descripcion": "Las piezas de GTA VI que más se venden, listas para imprimir: el convertible rosa en kit para armar sin pegamento (escala 1:32 para mesa chica y 1:24 para mesa grande), con placa para poner el nombre del cliente; el jacaré Macca de Vice City con su base; el soporte neón para control con palmeras y el dock que carga dos controles de PS5. Incluye instrucciones de armado y el generador de placas con cualquier nombre.",
+    "descripcion": "Las piezas de GTA VI que más se venden, listas para imprimir: el convertible rosa en kit para armar sin pegamento (escala 1:32 para mesa chica y 1:24 para mesa grande), con placa para poner el nombre del cliente; el caimán Macca de Vice City con su base; el soporte neón para control con palmeras y el dock que carga dos controles de PS5. Incluye instrucciones de armado y el generador de placas con cualquier nombre.",
     "modelos": 5,
     "peso": "300 MB",
     "color": "#FF3FA4",
@@ -83,7 +83,7 @@
         "precio": "18"
       },
       {
-        "pieza": "Jacaré Macca de Vice City con base",
+        "pieza": "Caimán Macca de Vice City con base",
         "precio": "15"
       },
       {
