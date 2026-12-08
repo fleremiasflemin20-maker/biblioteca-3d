@@ -51,5 +51,49 @@
       "paquetes/gta-vi-01/08.webp"
     ],
     "pagoInternacional": ""
+  },
+  {
+    "id": "gta-vi-02",
+    "nombre": "Paquete GTA VI 02 · Neon City",
+    "lema": "Los más pedidos de Vice City",
+    "precio": "3.00",
+    "descripcion": "Las piezas de GTA VI que más se venden, listas para imprimir: el convertible rosa en kit para armar sin pegamento (escala 1:32 para mesa chica y 1:24 para mesa grande), con placa para poner el nombre del cliente; el caimán Macca de Vice City con su base; el soporte neón para control con palmeras y el dock que carga dos controles de PS5. Incluye instrucciones de armado y el generador de placas con cualquier nombre.",
+    "modelos": 5,
+    "peso": "300 MB",
+    "color": "#FF3FA4",
+    "fotos": [
+      "paquetes/gta-vi-02/01.webp",
+      "paquetes/gta-vi-02/02.webp",
+      "paquetes/gta-vi-02/03.webp",
+      "paquetes/gta-vi-02/04.webp",
+      "paquetes/gta-vi-02/05.webp",
+      "paquetes/gta-vi-02/06.webp",
+      "paquetes/gta-vi-02/07.webp",
+      "paquetes/gta-vi-02/08.webp",
+      "paquetes/gta-vi-02/09.webp",
+      "paquetes/gta-vi-02/10.webp",
+      "paquetes/gta-vi-02/11.webp",
+      "paquetes/gta-vi-02/12.webp",
+      "paquetes/gta-vi-02/13.webp"
+    ],
+    "pagoInternacional": "",
+    "impresas": [
+      {
+        "pieza": "Convertible rosa armado con placa con tu nombre",
+        "precio": "18"
+      },
+      {
+        "pieza": "Caimán Macca de Vice City con base",
+        "precio": "15"
+      },
+      {
+        "pieza": "Dock de carga para 2 controles de PS5",
+        "precio": "14"
+      },
+      {
+        "pieza": "Soporte neón para control o celular",
+        "precio": "10"
+      }
+    ]
   }
 ]
