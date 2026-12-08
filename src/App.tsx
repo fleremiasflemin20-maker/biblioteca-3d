@@ -15,6 +15,7 @@ import { Inicio, useInicio } from './components/Inicio'
 import { Musica } from './components/Musica'
 import { BotonClub, BotonCuenta, PanelClub } from './components/Club'
 import { MiPanel } from './components/MiPanel'
+import { PanelControl } from './components/PanelControl'
 import { SeccionPaquetes } from './components/Paquetes'
 import { abrirClub, abrirPanel, iniciarClub } from './lib/club'
 import { Avisos, PanelLogros } from './components/Trofeos'
@@ -643,6 +644,7 @@ export default function App() {
       {subiendo && <Subir onCerrar={() => setSubiendo(false)} />}
       <PanelClub />
       <MiPanel onFicha={verFicha} />
+      <PanelControl />
       {logros && <PanelLogros onCerrar={() => setLogros(false)} />}
       {inicio.ver && <Inicio onEntrar={inicio.cerrar} />}
       <Avisos />

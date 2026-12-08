@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Music2, Pause, Play, SkipForward, Volume2, VolumeX } from 'lucide-react'
+import { ChevronDown, Music2, Pause, Play, SkipForward, Volume2, VolumeX } from 'lucide-react'
 import { PISTAS, rutaPista } from '../lib/musica'
 
 /*
@@ -75,7 +75,9 @@ export function Musica() {
   const alternar = () => {
     const a = audio.current
     if (!a) return
-    if (a.paused) {
+    if (a.paused || silencio || volumen === 0) {
+      if (silencio) setSilencio(false)
+      if (volumen === 0) setVolumen(0.35)
       a.play().catch(() => {})
       guardar('musica-pausada', false)
     } else {
@@ -109,16 +111,29 @@ export function Musica() {
         onPause={() => setSonando(false)}
         onEnded={() => siguiente(true)}
       />
-      <button
-        type="button"
-        onClick={() => setAbierto((v) => !v)}
-        className="btn-juego !px-3"
-        title="Música"
-        aria-expanded={abierto}
-        aria-label="Música de fondo"
-      >
-        {sonando && !mudo ? <Music2 size={16} className="animate-pulse text-[#FFC23D]" /> : mudo ? <VolumeX size={16} /> : <Music2 size={16} />}
-      </button>
+      <div className="flex items-stretch gap-0.5">
+        {/* Un clic en la nota: suena o se calla. La flechita abre volumen y canción. */}
+        <button
+          type="button"
+          onClick={alternar}
+          className="btn-juego !px-3"
+          title={sonando ? 'Apagar la música' : 'Encender la música'}
+          aria-pressed={sonando}
+          aria-label={sonando ? 'Apagar la música' : 'Encender la música'}
+        >
+          {sonando && !mudo ? <Music2 size={16} className="animate-pulse text-[#FFC23D]" /> : <VolumeX size={16} className="text-white/60" />}
+        </button>
+        <button
+          type="button"
+          onClick={() => setAbierto((v) => !v)}
+          className="btn-juego !px-2"
+          title="Volumen y canción"
+          aria-expanded={abierto}
+          aria-label="Opciones de música"
+        >
+          <ChevronDown size={14} className={`transition ${abierto ? 'rotate-180' : ''}`} />
+        </button>
+      </div>
 
       {abierto && (
         <div className="corte-sm absolute right-0 top-full z-50 mt-2 w-[min(86vw,280px)] bg-[#0b0718]/95 p-3.5 font-chakra text-white shadow-[0_12px_40px_rgba(0,0,0,0.6)] ring-1 ring-white/15 backdrop-blur-xl">

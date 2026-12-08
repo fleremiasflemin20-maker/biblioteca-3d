@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Camera, Crown, Download, Globe, Images, Lock, MessageCircle, Package, Send, ShieldCheck, X } from 'lucide-react'
 import datos from '../data/paquetes.json'
 import {
+  avisarSolicitud,
   abrirClub,
   archivosPaquete,
   capturarPaquete,
@@ -280,7 +281,7 @@ function Comprar({ paquete: p }: { paquete: Paquete }) {
           <Globe size={17} /> Tarjeta desde cualquier país
         </a>
       )}
-      <a href={whatsapp(` con Deuna o transferencia. Mi cuenta es ${club.usuario.correo}`)} target="_blank" rel="noreferrer" className="btn-juego !h-12 w-full !text-[13px]">
+      <a href={whatsapp(` con Deuna o transferencia. Mi cuenta es ${club.usuario.correo}`)} target="_blank" rel="noreferrer" onClick={() => avisarSolicitud(`paquete:${p.id}`, 'transferencia')} className="btn-juego !h-12 w-full !text-[13px]">
         <MessageCircle size={17} /> Pagar con Deuna o transferencia
       </a>
       <p className="text-[11.5px] leading-snug text-white/45">
@@ -328,7 +329,10 @@ function BotonPayPalPaquete({ paquete, clientId }: { paquete: Paquete; clientId:
         if (!vivo || !caja.current || !window.paypalPaquetes) return
         const b = window.paypalPaquetes.Buttons({
           style: { shape: 'rect', color: 'gold', layout: 'vertical', label: 'pay' },
-          createOrder: () => ordenPaquete(paquete.id),
+          createOrder: () => {
+            avisarSolicitud(`paquete:${paquete.id}`, 'paypal')
+            return ordenPaquete(paquete.id)
+          },
           onApprove: async (d: { orderID: string }) => {
             setEstado('cobrando')
             try {

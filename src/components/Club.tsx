@@ -4,6 +4,7 @@ import {
   abrirClub,
   abrirPanel,
   archivosDe,
+  avisarSolicitud,
   cerrarClub,
   confirmarPayPal,
   enlaceDescarga,
@@ -293,7 +294,7 @@ function Cuenta({ usuario, config }: { usuario: UsuarioClub; config: ConfigClub 
           ) : (
             <p className="text-[13px] text-white/55">El pago con tarjeta llega pronto. Mientras tanto, actívala por transferencia:</p>
           )}
-          <a href={transferencia} target="_blank" rel="noreferrer" className="btn-juego !h-12 w-full !text-[13px]">
+          <a href={transferencia} target="_blank" rel="noreferrer" onClick={() => avisarSolicitud('club', 'transferencia')} className="btn-juego !h-12 w-full !text-[13px]">
             <MessageCircle size={17} /> Pagar por transferencia o Deuna
           </a>
         </div>
@@ -349,8 +350,10 @@ function BotonPayPal({ usuario, paypal }: { usuario: UsuarioClub; paypal: { clie
         const b = window.paypal.Buttons({
           style: { shape: 'rect', color: 'gold', layout: 'vertical', label: 'subscribe' },
           // custom_id liga la suscripción a esta cuenta: el Worker lo comprueba con PayPal.
-          createSubscription: (_d: unknown, acciones: { subscription: { create: (o: object) => Promise<string> } }) =>
-            acciones.subscription.create({ plan_id: paypal.planId, custom_id: usuario.id }),
+          createSubscription: (_d: unknown, acciones: { subscription: { create: (o: object) => Promise<string> } }) => {
+            avisarSolicitud('club', 'paypal')
+            return acciones.subscription.create({ plan_id: paypal.planId, custom_id: usuario.id })
+          },
           onApprove: async (datos: { subscriptionID: string }) => {
             setEstado('confirmando')
             try {
@@ -390,7 +393,7 @@ function BotonPayPal({ usuario, paypal }: { usuario: UsuarioClub; paypal: { clie
   )
 }
 
-type Socio = { correo: string; nombre: string | null; perfil: Perfil | null; creado: number; proveedor: string | null; estado: string | null; vence: number | null; descargas: number }
+export type Socio = { correo: string; nombre: string | null; perfil: Perfil | null; creado: number; proveedor: string | null; estado: string | null; vence: number | null; descargas: number }
 
 const nombreDe = (lista: readonly { id: string; nombre: string }[], id: string) => lista.find((x) => x.id === id)?.nombre ?? id
 
@@ -443,7 +446,7 @@ export function CambiarClave() {
 }
 
 /** Lo que más piden los socios, para decidir qué personajes subir cada semana. */
-function Gustos({ socios }: { socios: Socio[] }) {
+export function Gustos({ socios }: { socios: Socio[] }) {
   const contar = (lista: readonly { id: string; nombre: string }[], clave: 'universos' | 'impresiones') =>
     lista
       .map((x) => ({ nombre: x.nombre, n: socios.filter((s) => s.perfil?.[clave]?.includes(x.id)).length }))
@@ -499,6 +502,9 @@ export function Admin() {
   return (
     <div className="flex flex-col gap-3 border-t border-white/10 pt-4">
       <p className="font-chakra text-[12px] font-bold uppercase tracking-[0.2em] text-[#FFC23D]">Administrador</p>
+      <a href="#admin" className="btn-juego btn-fuego !h-11 w-full !text-[12.5px]">
+        <LayoutDashboard size={16} /> Abrir el panel de control completo
+      </a>
       <form onSubmit={activar} className="flex flex-col gap-2">
         <input type="email" required placeholder="Correo de la cuenta del cliente" value={correo} onChange={(e) => setCorreo(e.target.value)} className={campo} />
         <div className="flex gap-2">
@@ -546,7 +552,7 @@ export function Admin() {
 }
 
 /** Venta de un paquete pagado con Deuna o transferencia: se le da a la cuenta del cliente. */
-function DarPaquete({ correo, setCorreo }: { correo: string; setCorreo: (c: string) => void }) {
+export function DarPaquete({ correo, setCorreo }: { correo: string; setCorreo: (c: string) => void }) {
   const [paquete, setPaquete] = useState(PAQUETES[0]?.id ?? '')
   const [aviso, setAviso] = useState('')
   if (PAQUETES.length === 0) return null
