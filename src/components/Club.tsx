@@ -13,6 +13,7 @@ import {
   pedir,
   puedeBajar,
   salir,
+  ENTRAR_CON_ENCAJA,
   useClub,
   type ArchivoClub,
   type ConfigClub,
@@ -131,6 +132,9 @@ export function PanelClub() {
             <Explicacion precio={precio} />
           ) : (
             <>
+              {club.avisoEncaja && (
+                <p className={`px-3 py-2 text-[13px] ring-1 ring-inset ${club.avisoEncaja[0] ? 'bg-[#1FBF8F]/10 text-[#5BE0B5] ring-[#1FBF8F]/30' : 'bg-[#FF4D6D]/10 text-[#FF8FA3] ring-[#FF4D6D]/30'}`}>{club.avisoEncaja[1]}</p>
+              )}
               {club.usuario && (
                 <p className="bg-gradient-to-b from-[#FFE08A] to-[#FF8A2F] bg-clip-text font-flemin text-5xl leading-none text-transparent">
                   {precio} USD<span className="font-chakra text-lg text-white/60"> /mes</span>
@@ -308,6 +312,9 @@ function Cuenta({ usuario, config }: { usuario: UsuarioClub; config: ConfigClub 
 
       <CambiarClave />
 
+      <a href={ENTRAR_CON_ENCAJA} className="flex items-center justify-center gap-2 self-center font-chakra text-[12px] uppercase tracking-[0.16em] text-white/55 hover:text-white">
+        <span aria-hidden="true">🧩</span> Vincular con Encaja
+      </a>
       <button type="button" onClick={() => salir()} className="flex items-center justify-center gap-2 self-center font-chakra text-[12px] uppercase tracking-[0.16em] text-white/45 hover:text-white">
         <LogOut size={14} /> Cerrar sesión
       </button>

@@ -29,6 +29,7 @@ import {
   venceSegunPayPal,
 } from './logica.ts'
 import { limpiarNombre, limpiarPerfil } from './perfil.ts'
+import { encajaInicio, encajaVuelta } from './encaja.ts'
 import { deClave, limpiarNovedad, modelosPorFecha, novedadDeFila, opcionesRegalo, puedeBajarModelo } from './panel.ts'
 import { diaEcuador, medioValido, tipoSolicitud } from './control.ts'
 import { PREFIJO_PAQUETES, type PedidoPayPal, pagoCompleto, paqueteValido, precioPaquete, puedeBajarPaquete } from './paquetes.ts'
@@ -84,6 +85,23 @@ async function api(req: Request, url: URL, env: Entorno): Promise<Response> {
     })
   }
   if (ruta === '/api/registro' && metodo === 'POST') return registro(req, url, env)
+  // «Entrar con Encaja» (cuenta única de Encaja Lab): ver worker/encaja.ts
+  if (ruta === '/api/encaja/inicio' && metodo === 'GET') return encajaInicio(url, { encaja: env.ENCAJA_URL })
+  if (ruta === '/api/encaja/vuelta' && metodo === 'GET')
+    return encajaVuelta(req, url, {
+      base: env.DB,
+      encaja: env.ENCAJA_URL,
+      sesion: (id) => abrirSesionCookie(env, url, id),
+      actual: async () => (await usuarioDe(req, env))?.id ?? null,
+      crear: async (correo, nombre) => {
+        const id = nuevoId()
+        // Sin contraseña propia: se guarda una al azar que nadie conoce (entra con Encaja).
+        await env.DB.prepare('INSERT INTO usuarios (id, correo, clave, creado, nombre, perfil) VALUES (?, ?, ?, ?, ?, ?)')
+          .bind(id, correo, await cifrarClave(nuevoToken()), Date.now(), limpiarNombre(nombre) || null, JSON.stringify(limpiarPerfil({})))
+          .run()
+        return id
+      },
+    })
   if (ruta === '/api/entrar' && metodo === 'POST') return entrar(req, url, env)
   if (ruta === '/api/clave' && metodo === 'POST') {
     const u = await usuarioDe(req, env)
@@ -318,6 +336,10 @@ async function entrar(req: Request, url: URL, env: Entorno) {
 }
 
 async function iniciarSesion(env: Entorno, url: URL, usuarioId: string) {
+  return json({ ok: true }, 200, { 'set-cookie': await abrirSesionCookie(env, url, usuarioId) })
+}
+
+async function abrirSesionCookie(env: Entorno, url: URL, usuarioId: string) {
   const token = nuevoToken()
   const ahora = Date.now()
   await env.DB.batch([
@@ -325,7 +347,7 @@ async function iniciarSesion(env: Entorno, url: URL, usuarioId: string) {
     env.DB.prepare('DELETE FROM sesiones WHERE expira < ?').bind(ahora),
   ])
   await marcarIngreso(env, usuarioId, true)
-  return json({ ok: true }, 200, { 'set-cookie': cookieSesion(token, url) })
+  return cookieSesion(token, url)
 }
 
 /**

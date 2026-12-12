@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, Check, Eye, EyeOff, Gift, Heart, Lock, Mail, MapPin, MessageCircle, Printer, Sparkles, User } from 'lucide-react'
-import { crearCuenta, entrar, useClub } from '../lib/club'
+import { ENTRAR_CON_ENCAJA, crearCuenta, entrar, useClub } from '../lib/club'
 import { IMPRESIONES, IMPRESORAS, NIVELES, UNIVERSOS, USOS, type Perfil } from '../../worker/perfil.ts'
 
 /**
@@ -83,7 +83,17 @@ const PERFIL_VACIO: Perfil = { universos: [], impresiones: [], novedades: true }
 
 export function Acceso() {
   const [modo, setModo] = useState<'crear' | 'entrar'>('crear')
-  return modo === 'crear' ? <Registro alEntrar={() => setModo('entrar')} /> : <Entrar alCrear={() => setModo('crear')} />
+  return (
+    <div className="flex flex-col gap-4">
+      <a href={ENTRAR_CON_ENCAJA} className="flex h-12 w-full items-center justify-center gap-2 bg-white text-[14px] font-semibold text-[#0D0A14] hover:bg-white/90">
+        <span aria-hidden="true">🧩</span> Entrar con Encaja
+      </a>
+      <div className="flex items-center gap-2 text-[11.5px] text-white/35">
+        <span className="h-px flex-1 bg-white/10" /> o con tu correo <span className="h-px flex-1 bg-white/10" />
+      </div>
+      {modo === 'crear' ? <Registro alEntrar={() => setModo('entrar')} /> : <Entrar alCrear={() => setModo('crear')} />}
+    </div>
+  )
 }
 
 function Registro({ alEntrar }: { alEntrar: () => void }) {

@@ -33,6 +33,8 @@ type Estado = {
   miPanel: boolean
   /** Recién registrado: el panel abre con la bienvenida y el regalo. */
   bienvenida: boolean
+  /** Lo que respondió «Entrar con Encaja» al volver: [salió bien, mensaje]. */
+  avisoEncaja: [boolean, string] | null
 }
 
 export type PestanaClub = 'info' | 'cuenta'
@@ -40,7 +42,7 @@ export type PestanaClub = 'info' | 'cuenta'
 export const PRECIO_CLUB = '9.99'
 const CONFIG_BASE: ConfigClub = { precio: PRECIO_CLUB, paypal: null, whatsapp: '593979523040' }
 
-let estado: Estado = { cargado: false, disponible: false, config: CONFIG_BASE, usuario: null, suscripcion: null, modelos: new Set(), paquetes: new Set(), panel: false, pestana: 'info', regalo: null, miPanel: false, bienvenida: false }
+let estado: Estado = { cargado: false, disponible: false, config: CONFIG_BASE, usuario: null, suscripcion: null, modelos: new Set(), paquetes: new Set(), panel: false, pestana: 'info', regalo: null, miPanel: false, bienvenida: false, avisoEncaja: null }
 const oyentes = new Set<() => void>()
 const cambiar = (parcial: Partial<Estado>) => {
   estado = { ...estado, ...parcial }
@@ -107,11 +109,33 @@ async function cargarClub() {
         .then((m) => cambiar({ modelos: new Set(m.modelos) }))
         .catch(() => {}),
     ])
+    leerAvisoEncaja()
   } catch {
     cambiar({ disponible: false, config: CONFIG_BASE })
   } finally {
     cambiar({ cargado: true })
   }
+}
+
+/* ── «Entrar con Encaja» (worker/encaja.ts) ─────────────────────── */
+export const ENTRAR_CON_ENCAJA = `${API}/encaja/inicio`
+const AVISOS_ENCAJA: Record<string, [boolean, string]> = {
+  ok: [true, 'Entraste con tu cuenta de Encaja.'],
+  nueva: [true, 'Listo: creamos tu cuenta del Club con tu cuenta de Encaja.'],
+  vinculada: [true, 'Listo: tu cuenta del Club quedó vinculada con tu cuenta de Encaja.'],
+  existe: [false, 'Ya tienes una cuenta del Club con ese correo. Entra con tu contraseña y luego toca «Vincular con Encaja».'],
+  cancelado: [false, 'Cancelaste la entrada con Encaja.'],
+  vencido: [false, 'La entrada con Encaja venció. Inténtalo otra vez.'],
+  fallo: [false, 'Encaja no confirmó la entrada. Inténtalo otra vez.'],
+  'otra-cuenta': [false, 'Esa cuenta de Encaja ya está vinculada con otra cuenta del Club.'],
+}
+function leerAvisoEncaja() {
+  const q = new URLSearchParams(location.search)
+  const a = q.get('encaja')
+  if (!a) return
+  q.delete('encaja')
+  history.replaceState(null, '', location.pathname + (q.size ? `?${q}` : '') + location.hash)
+  cambiar({ avisoEncaja: AVISOS_ENCAJA[a] ?? AVISOS_ENCAJA.fallo, panel: true, pestana: 'cuenta' })
 }
 
 export const entrar = (correo: string, clave: string) => pedir('/entrar', { correo, clave }).then(refrescarUsuario)

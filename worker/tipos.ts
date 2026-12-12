@@ -61,6 +61,8 @@ export interface Entorno {
   PRECIO_CLUB?: string
   /** Correos de administrador separados por comas. */
   ADMIN_CORREOS?: string
+  /** Dónde vive Encaja («Entrar con Encaja»). Solo para pruebas locales; por defecto https://encajalab.com. */
+  ENCAJA_URL?: string
   WHATSAPP?: string
   /** Ids del catálogo, separados por comas, que se pueden elegir como STL de regalo. Vacío = cualquiera del Club. */
   REGALOS?: string
