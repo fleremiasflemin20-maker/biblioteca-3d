@@ -1,0 +1,60 @@
+# Juguetes
+Juguetes=toys; Fidgets=fidget; Dragón articulado=articulated dragon; Animales flexi=flexi animal; Rompecabezas=puzzle; Trompos=spinning top; Carros de juguete=toy car; Aviones=toy plane; Bloques=building blocks; Juegos de mesa=board game
+# Dragon Ball
+Dragon Ball=dragon ball; Goku=goku; Vegeta=vegeta; Gohan=gohan; Freezer=frieza; Majin Buu=majin buu; Trunks=trunks; Piccolo=piccolo; Broly=broly; Esferas del dragón=dragon ball spheres
+# Anime
+Anime=anime; Naruto=naruto; One Piece=one piece; Demon Slayer=demon slayer; Jujutsu Kaisen=jujutsu kaisen; Caballeros del Zodiaco=saint seiya; Sailor Moon=sailor moon; Attack on Titan=attack on titan; My Hero Academia=my hero academia; Studio Ghibli=ghibli
+# Pokémon
+Pokémon=pokemon; Pikachu=pikachu; Charizard=charizard; Eevee=eevee; Gengar=gengar; Snorlax=snorlax; Mewtwo=mewtwo; Bulbasaur=bulbasaur; Squirtle=squirtle; Pokébola=pokeball
+# Personajes
+Hello Kitty=hello kitty; Kuromi=kuromi; Stitch=stitch; Snoopy=snoopy; Mickey=mickey; Capibara=capybara; Totoro=totoro; Bluey=bluey; Mario=mario; Sonic=sonic
+# Superhéroes
+Superhéroes=superhero; Spider-Man=spiderman; Batman=batman; Iron Man=iron man; Superman=superman; Capitán América=captain america; Hulk=hulk; Wolverine=wolverine; Deadpool=deadpool; Wonder Woman=wonder woman
+# Figuras
+Figuras=figurine; Estatuas=statue; Bustos=bust; Chibi=chibi; Miniaturas=miniature; Muñecas=doll; Dioramas=diorama; Amigurumi=knitted; Muñecos articulados=articulated figure; Funko=funko
+# Joyeros
+Joyeros=jewelry box; Joyero con cajones=jewelry drawer; Joyero corazón=heart jewelry box; Árbol de joyas=jewelry tree; Organizador de aretes=earring organizer; Porta anillos=ring holder; Plato de joyas=jewelry dish; Porta collares=necklace holder; Porta pulseras=bracelet holder; Caja de anillo=ring box
+# Aretes y accesorios
+Aretes=earrings; Collares=necklace; Pulseras=bracelet; Anillos=ring; Dijes=pendant; Broches=brooch; Pines=pin badge; Llaveros=keychain; Llavero con nombre=name keychain; Colgantes de bolso=bag charm
+# Maquillaje
+Maquillaje=makeup organizer; Porta brochas=makeup brush holder; Porta labiales=lipstick holder; Esmaltes=nail polish rack; Perfumes=perfume tray; Espejo de mano=hand mirror; Espejo compacto=compact mirror; Tocador=vanity organizer; Porta cremas=skincare organizer; Uñas=nail art tool
+# Cabello
+Accesorios de cabello=hair accessories; Pinzas=hair clip; Peinetas=comb; Cepillos=hair brush; Diademas=headband; Coronas=tiara; Palillos de cabello=hair stick; Porta secadora=hair dryer holder; Porta ligas=scrunchie holder; Moños=coquette bow
+# Bolsos y moda
+Bolsos=bag; Carteras=purse; Monederos=coin purse; Billeteras=wallet; Tarjeteros=card holder; Cinturones=belt buckle; Gafas=glasses holder; Relojes=watch stand; Zapatos=shoe; Colgador de bolso=bag hanger
+# Floreros y plantas
+Floreros=vase; Flores=flowers; Rosas=rose; Girasoles=sunflower; Tulipanes=tulip; Ramos=bouquet; Macetas=planter; Macetas colgantes=hanging planter; Suculentas=succulent pot; Regaderas=watering can
+# Lámparas y luz
+Lámparas=lamp; Lámpara de luna=moon lamp; Lámpara de mesa=table lamp; Luz nocturna=night light; Litofanía=lithophane; Letreros LED=led sign; Porta velas=candle holder; Portalámparas=lamp shade; Faroles=lantern; Lámpara de flor=flower lamp
+# Decoración
+Decoración=home decor; Cuadros=wall art; Esculturas=sculpture; Centro de mesa=centerpiece; Relojes de pared=wall clock; Letras=letters; Nombres=name sign; Sujetalibros=bookend; Móviles=hanging mobile; Atrapasueños=dreamcatcher
+# Fotos y recuerdos
+Marcos de fotos=photo frame; Álbum=photo album; Polaroid=polaroid; Instax=instax; Caja de recuerdos=keepsake box; Imanes=fridge magnet; Sellos=stamp; Separadores=bookmark; Placas=plaque; Trofeos=trophy
+# Cocina
+Cocina=kitchen; Especieros=spice rack; Porta cubiertos=cutlery organizer; Posavasos=coaster; Servilleteros=napkin holder; Bandejas=tray; Fruteros=fruit bowl; Abridores=bottle opener; Clips de bolsas=bag clip; Porta utensilios=utensil holder
+# Repostería
+Cortadores de galletas=cookie cutter; Toppers de torta=cake topper; Moldes=mold; Sellos de galleta=cookie stamp; Soporte de cupcakes=cupcake stand; Base de torta=cake stand; Plantillas=stencil; Porta huevos=egg holder; Dulceros=candy dish; Cajas de bombones=chocolate box
+# Baño
+Baño=bathroom organizer; Jaboneras=soap dish; Porta cepillos=toothbrush holder; Toalleros=towel holder; Porta papel=toilet paper holder; Exprimidor de pasta=toothpaste squeezer; Repisa de ducha=shower shelf; Dispensadores=dispenser; Porta algodones=cotton holder; Ganchos=hook
+# Hogar y orden
+Organizadores=organizer; Cajas=box; Cajones=drawer; Repisas=shelf; Porta llaves=key holder; Porta controles=remote holder; Cables=cable organizer; Perchas=hanger; Canastas=basket; Topes de puerta=door stop
+# Escritorio
+Escritorio=desk organizer; Porta lápices=pencil holder; Porta notas=note holder; Soporte de laptop=laptop stand; Calendarios=calendar; Porta tarjetas=business card holder; Sacapuntas=pencil sharpener; Cortadores de papel=paper cutter; Porta cinta=tape dispenser; Porta libros=book stand
+# Celular y tecnología
+Soporte celular=phone stand; Fundas=phone case; Soporte tablet=tablet stand; Porta audífonos=headphone stand; Fundas AirPods=airpods case; Parlante pasivo=phone speaker; Cargador=charging dock; Aro de luz=ring light; Trípode=tripod; Porta memorias=sd card holder
+# Gaming
+Gaming=gaming; Soporte PS5=ps5 stand; Porta controles gamer=controller holder; Xbox=xbox; Nintendo Switch=nintendo switch; Minecraft=minecraft; GTA 6=gta 6; Teclas=keycap; Torre de dados=dice tower; Ajedrez=chess
+# Bebés y niños
+Bebés=baby; Sonajeros=rattle; Nombre de bebé=baby name sign; Baby shower=baby shower; Alcancías=piggy bank; Útiles escolares=school supplies; Aprendizaje=learning toy; Abecedario=alphabet; Números=numbers; Títeres=finger puppet
+# Mascotas
+Mascotas=pet; Perros=dog; Gatos=cat; Placas de mascota=pet tag; Comederos=pet bowl; Juguetes de gato=cat toy; Porta bolsas de perro=dog bag holder; Conejos=bunny; Mariposas=butterfly; Colibríes=hummingbird
+# Navidad
+Navidad=christmas; Árbol de Navidad=christmas tree; Adornos=ornament; Pesebre=nativity; Papá Noel=santa; Muñeco de nieve=snowman; Renos=reindeer; Grinch=grinch; Cascanueces=nutcracker; Coronas navideñas=wreath
+# Celebraciones
+Regalos=gift; San Valentín=valentine; Corazones=heart; Día de la madre=mothers day; Cumpleaños=birthday; Bodas=wedding; Graduación=graduation; Pascua=easter; Halloween=halloween; Cajas de regalo=gift box
+# Fe y espiritualidad
+Virgen=virgin mary; Ángeles=angel; Jesús=jesus; Cruces=cross; Rosario=rosary; Buda=buddha; Porta incienso=incense holder; Zodiaco=zodiac; Cristales=crystal holder; Mandalas=mandala
+# Deportes
+Fútbol=soccer; Copa del mundo=world cup; Medallas=medal; Básquet=basketball; Ciclismo=bike accessory; Gimnasio=gym; Yoga=yoga; Natación=swimming; Running=medal hanger; Camping=camping
+# Manualidades y jardín
+Costura=sewing; Crochet=crochet; Lanas=yarn bowl; Pintura=paint holder; Mostacillas=bead organizer; Jardín=garden; Casas de pájaros=bird house; Comedero de aves=bird feeder; Hadas=fairy house; Autos=car accessory

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pide tu modelo 3D · Flemin</title>
+<style>
+  body { margin: 0; background: #0D1117; color: #F5F3EA; font: 17px/1.4 system-ui, sans-serif; }
+  main { max-width: 420px; margin: 0 auto; padding: 24px 18px 40px; }
+  h1 { color: #FFD45A; font-size: 30px; margin: 0 0 4px; }
+  p { color: #8B93A1; margin: 0 0 20px; }
+  a.boton, button { display: block; box-sizing: border-box; width: 100%; margin: 10px 0; padding: 17px; border: 0;
+    border-radius: 40px; font: 700 18px system-ui, sans-serif; text-align: center; text-decoration: none; cursor: pointer; }
+  .buscar { background: #FFD45A; color: #0D1117; }
+  .pegar { background: #161B23; color: #F5F3EA; border: 1px solid #2F3845; }
+  .enviar { background: #1FAF55; color: #fff; }
+  input { box-sizing: border-box; width: 100%; margin: 6px 0; padding: 14px 16px; border-radius: 16px;
+    border: 1px solid #2F3845; background: #161B23; color: #F5F3EA; font: inherit; }
+  label { display: block; margin-top: 14px; font-weight: 700; }
+  #aviso { color: #FFD45A; min-height: 1.4em; margin: 10px 0 0; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pide tu modelo</h1>
+  <p>Encuéntralo en MakerWorld y nosotros lo imprimimos, si su licencia lo permite.</p>
+
+  <a class="boton buscar" href="https://makerworld.com/es" target="_blank" rel="noopener">1. Buscar en MakerWorld</a>
+
+  <label for="link">2. Copia el enlace del modelo y pégalo</label>
+  <input id="link" type="url" inputmode="url" placeholder="https://makerworld.com/es/models/…">
+  <button class="pegar" id="pegar" type="button">Pegar enlace copiado</button>
+
+  <label for="detalle">Color y tamaño (opcional)</label>
+  <input id="detalle" placeholder="Ej.: rosado, 15 cm">
+
+  <button class="enviar" id="enviar" type="button">3. Enviar pedido por WhatsApp</button>
+  <p id="aviso" role="status"></p>
+</main>
+<script>
+  const WHATSAPP = '593979523040';
+  const $ = (id) => document.getElementById(id);
+
+  // Al compartir desde MakerWorld suele venir texto además del enlace.
+  function enlaceDeModelo(texto) {
+    const m = texto.match(/(?:https?:\/\/)?(?:www\.)?makerworld\.com\/(?:[a-z]{2}\/)?models\/\d+[^\s]*/i);
+    return m ? (m[0].startsWith('http') ? m[0] : 'https://' + m[0]) : null;
+  }
+
+  $('pegar').onclick = async () => {
+    try {
+      const texto = await navigator.clipboard.readText();
+      $('link').value = enlaceDeModelo(texto) || texto.trim();
+      $('aviso').textContent = enlaceDeModelo(texto) ? 'Enlace pegado. Ahora envíalo.' : 'Eso no parece un modelo de MakerWorld.';
+    } catch {
+      $('aviso').textContent = 'Mantén presionada la casilla y elige «Pegar».';
+      $('link').focus();
+    }
+  };
+
+  $('enviar').onclick = () => {
+    const link = enlaceDeModelo($('link').value);
+    if (!link) {
+      $('aviso').textContent = 'Pega primero el enlace de un modelo de MakerWorld.';
+      return;
+    }
+    const detalle = $('detalle').value.trim();
+    const texto = `Hola, quiero que me impriman este modelo:\n${link}` + (detalle ? `\nColor y tamaño: ${detalle}` : '');
+    location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,608 @@
+[
+ {
+  "nombre": "Armador de cigarrillos 6 mm",
+  "seccion": "Fumadores (+18)",
+  "imagen": "001.png",
+  "archivo": "6MM卷烟器.3mf"
+ },
+ {
+  "nombre": "Box for herbs, smoke box, ganja, cannabis",
+  "seccion": "Fumadores (+18)",
+  "imagen": "051.png",
+  "archivo": "krabicka+M20v3-25mm.3mf"
+ },
+ {
+  "nombre": "Cigarette Box",
+  "seccion": "Fumadores (+18)",
+  "imagen": "021.png",
+  "archivo": "cigarette+pack+logo (1).3mf"
+ },
+ {
+  "nombre": "Cigarette ring holder",
+  "seccion": "Fumadores (+18)",
+  "imagen": "079.png",
+  "archivo": "smoke+ring.3mf"
+ },
+ {
+  "nombre": "Expert Grinder - Gewürzmühle",
+  "seccion": "Fumadores (+18)",
+  "imagen": "031.png",
+  "archivo": "Expert+Grinder.3mf"
+ },
+ {
+  "nombre": "HELiX EDC MED Vault \"zulu\" (MJ Container",
+  "seccion": "Fumadores (+18)",
+  "imagen": "041.png",
+  "archivo": "HELiX+MJ+Vault (1).3mf"
+ },
+ {
+  "nombre": "Nike Stash Jar",
+  "seccion": "Fumadores (+18)",
+  "imagen": "062.png",
+  "archivo": "nikeejar.3mf"
+ },
+ {
+  "nombre": "Reefer-rigerator-Retro rolling tray stashbox",
+  "seccion": "Fumadores (+18)",
+  "imagen": "071.png",
+  "archivo": "REEFERidgerator+v1.3mf"
+ },
+ {
+  "nombre": "Rolling Kit XL",
+  "seccion": "Fumadores (+18)",
+  "imagen": "072.png",
+  "archivo": "rolling+kit+XL+3mf.3mf"
+ },
+ {
+  "nombre": "Rolling Station ALL-IN-ONE",
+  "seccion": "Fumadores (+18)",
+  "imagen": "095.png",
+  "archivo": "xlsize+rolling+kit+fuzzy+skin.3mf"
+ },
+ {
+  "nombre": "Simple Grinder V2",
+  "seccion": "Fumadores (+18)",
+  "imagen": "040.png",
+  "archivo": "Grinder+V2+magnet+5,1+hole+no+glue+PLA.3mf"
+ },
+ {
+  "nombre": "Sparkcase",
+  "seccion": "Fumadores (+18)",
+  "imagen": "084.png",
+  "archivo": "sparkcase+V3.0.3mf"
+ },
+ {
+  "nombre": "Tobacco box with roller",
+  "seccion": "Fumadores (+18)",
+  "imagen": "008.png",
+  "archivo": "Box+Parts.3mf"
+ },
+ {
+  "nombre": "Box with drawers",
+  "seccion": "Joyeros y cajas",
+  "imagen": "045.png",
+  "archivo": "JeweleryBox.3mf"
+ },
+ {
+  "nombre": "Caixa de Jóias com Gaveta – 3D Printed Jewelry Box",
+  "seccion": "Joyeros y cajas",
+  "imagen": "012.png",
+  "archivo": "Caixa+Joias.3mf"
+ },
+ {
+  "nombre": "Caja organizadora para regalo",
+  "seccion": "Joyeros y cajas",
+  "imagen": "098.png",
+  "archivo": "大牌K70.3mf"
+ },
+ {
+  "nombre": "Gothic Baroque Jewelry & Storage Box",
+  "seccion": "Joyeros y cajas",
+  "imagen": "007.png",
+  "archivo": "boite.3mf"
+ },
+ {
+  "nombre": "Hello Kitty Schmuckdose Aufbewahrungsbox Kinder",
+  "seccion": "Joyeros y cajas",
+  "imagen": "050.png",
+  "archivo": "kitty.3mf"
+ },
+ {
+  "nombre": "Jewelry Box",
+  "seccion": "Joyeros y cajas",
+  "imagen": "046.png",
+  "archivo": "Jewelry+Box.3mf"
+ },
+ {
+  "nombre": "Joyero corazón acolchado",
+  "seccion": "Joyeros y cajas",
+  "imagen": "047.png",
+  "archivo": "Joyero+Corazón.3mf"
+ },
+ {
+  "nombre": "Luxury Jewelry Box",
+  "seccion": "Joyeros y cajas",
+  "imagen": "054.png",
+  "archivo": "Louis Vuitton Jewelry Box 9 bed layout P-Series .3mf"
+ },
+ {
+  "nombre": "Christmas cute mini's pack",
+  "seccion": "Navidad",
+  "imagen": "016.png",
+  "archivo": "chistmas+tree.3mf"
+ },
+ {
+  "nombre": "Christmas Scalloped Tray - Decorative Platter",
+  "seccion": "Navidad",
+  "imagen": "003.png",
+  "archivo": "BANDEJA NATAL ESPECIAL.3mf"
+ },
+ {
+  "nombre": "Christmas Tree Gnome",
+  "seccion": "Navidad",
+  "imagen": "018.png",
+  "archivo": "christmas+tree+gnome+3d+model.3mf"
+ },
+ {
+  "nombre": "CHRISTMAS WOBBLER BUTT MAGNETS",
+  "seccion": "Navidad",
+  "imagen": "017.png",
+  "archivo": "CHRISTMAS BUTT WOBBLERS BAMBU.3mf"
+ },
+ {
+  "nombre": "GRINCH - NO AMS",
+  "seccion": "Navidad",
+  "imagen": "039.png",
+  "archivo": "GRINCHv2.3mf"
+ },
+ {
+  "nombre": "Knitted Angel",
+  "seccion": "Navidad",
+  "imagen": "002.png",
+  "archivo": "AngelSplit.3mf"
+ },
+ {
+  "nombre": "Knitted Gingerbread Man - Christmas",
+  "seccion": "Navidad",
+  "imagen": "035.png",
+  "archivo": "Gingerbread_split (1).3mf"
+ },
+ {
+  "nombre": "Knitted Jesus",
+  "seccion": "Navidad",
+  "imagen": "044.png",
+  "archivo": "JesusSplit.3mf"
+ },
+ {
+  "nombre": "Knitted Mrs. Claus - Christmas",
+  "seccion": "Navidad",
+  "imagen": "060.png",
+  "archivo": "mrsclaus_split.3mf"
+ },
+ {
+  "nombre": "Knitted Santa Claus - Christmas",
+  "seccion": "Navidad",
+  "imagen": "075.png",
+  "archivo": "SantaSplit4.3mf"
+ },
+ {
+  "nombre": "Knitted Snowman - Christmas",
+  "seccion": "Navidad",
+  "imagen": "083.png",
+  "archivo": "SnowmanSplitV2.3mf"
+ },
+ {
+  "nombre": "Mini Chibi Eeveelutions Keychain Xmas Ornament",
+  "seccion": "Navidad",
+  "imagen": "091.png",
+  "archivo": "VAPOREON.3mf"
+ },
+ {
+  "nombre": "Nativity Scene – Christmas Stable NO AMS!",
+  "seccion": "Navidad",
+  "imagen": "085.png",
+  "archivo": "stal_los.3mf"
+ },
+ {
+  "nombre": "Presépio decorativo natalino",
+  "seccion": "Navidad",
+  "imagen": "069.png",
+  "archivo": "presepio_cesta.3mf"
+ },
+ {
+  "nombre": "Snoopy Christmas Figure NO AMS",
+  "seccion": "Navidad",
+  "imagen": "081.png",
+  "archivo": "Snoopy orecchie nere.3mf"
+ },
+ {
+  "nombre": "Snoopy Christmas Magnets Set #1",
+  "seccion": "Navidad",
+  "imagen": "019.png",
+  "archivo": "ChristmasSnoopMags1 (1).3mf"
+ },
+ {
+  "nombre": "Snoopy Christmas Magnets Set #2",
+  "seccion": "Navidad",
+  "imagen": "020.png",
+  "archivo": "ChristmasSnoopyMags.3mf"
+ },
+ {
+  "nombre": "Medalla virgen del Rocío",
+  "seccion": "Religiosos",
+  "imagen": "093.png",
+  "archivo": "virgen+del+rocio+72+mm (1).3mf"
+ },
+ {
+  "nombre": "Virgen de El Rocio en versión muñeca",
+  "seccion": "Religiosos",
+  "imagen": "092.png",
+  "archivo": "virgen+de+el+rocio.3mf"
+ },
+ {
+  "nombre": "Cat fridge magnets",
+  "seccion": "Llaveros e imanes",
+  "imagen": "014.png",
+  "archivo": "cat+fridge3+seperate.3mf"
+ },
+ {
+  "nombre": "Flying Goku - Multicolor - Magnetic Levitation",
+  "seccion": "Llaveros e imanes",
+  "imagen": "070.png",
+  "archivo": "Radar3.3mf"
+ },
+ {
+  "nombre": "Hello Kitty Flexi – Llavero Articulado 3D | Sanrio",
+  "seccion": "Llaveros e imanes",
+  "imagen": "049.png",
+  "archivo": "kitty (1).3mf"
+ },
+ {
+  "nombre": "Imán Doraemon 4 colores",
+  "seccion": "Llaveros e imanes",
+  "imagen": "097.png",
+  "archivo": "四色哆啦A梦.3mf"
+ },
+ {
+  "nombre": "Keychain Container",
+  "seccion": "Llaveros e imanes",
+  "imagen": "009.png",
+  "archivo": "bumpy+keychain+container_small.3mf"
+ },
+ {
+  "nombre": "Llavero Camila",
+  "seccion": "Llaveros e imanes",
+  "imagen": "013.png",
+  "archivo": "Camila).3mf"
+ },
+ {
+  "nombre": "Mickey Philharmagic Magnet - Donald Crashing",
+  "seccion": "Llaveros e imanes",
+  "imagen": "057.png",
+  "archivo": "Mickey+Philharmagic+-+Brick+Wall.3mf"
+ },
+ {
+  "nombre": "Sleepy Snorlax Magnet",
+  "seccion": "Llaveros e imanes",
+  "imagen": "078.png",
+  "archivo": "Sleepy+Snorlax+Magnet.3mf"
+ },
+ {
+  "nombre": "Snoopy Ice Cream Magnet Set",
+  "seccion": "Llaveros e imanes",
+  "imagen": "080.png",
+  "archivo": "SnoopIceCreamMagnets.3mf"
+ },
+ {
+  "nombre": "Instax mini Book",
+  "seccion": "Marcos, fotos y nombres",
+  "imagen": "043.png",
+  "archivo": "Instax+mini+Buch.3mf"
+ },
+ {
+  "nombre": "Letra R con el nombre de Rocio",
+  "seccion": "Marcos, fotos y nombres",
+  "imagen": "052.png",
+  "archivo": "letra+rocio (1).3mf"
+ },
+ {
+  "nombre": "Lia Disney Name Sign Decorate Room child Birth",
+  "seccion": "Marcos, fotos y nombres",
+  "imagen": "053.png",
+  "archivo": "Lia.3mf"
+ },
+ {
+  "nombre": "Marco para Polaroid Go",
+  "seccion": "Marcos, fotos y nombres",
+  "imagen": "099.png",
+  "archivo": "工程白色.3mf"
+ },
+ {
+  "nombre": "Photobox turntable",
+  "seccion": "Marcos, fotos y nombres",
+  "imagen": "066.png",
+  "archivo": "Photoboxprofile.3mf"
+ },
+ {
+  "nombre": "Rocio Name Sign Display Decor",
+  "seccion": "Marcos, fotos y nombres",
+  "imagen": "063.png",
+  "archivo": "Nome-Rocio.3mf"
+ },
+ {
+  "nombre": "Rotating Photobox Studio | 194mm Turntable",
+  "seccion": "Marcos, fotos y nombres",
+  "imagen": "074.png",
+  "archivo": "Rotating+Photobox+Studio.3mf"
+ },
+ {
+  "nombre": "Valentine's fujifilm spotify frame",
+  "seccion": "Marcos, fotos y nombres",
+  "imagen": "089.png",
+  "archivo": "valentine's+fuji+film+frame.3mf"
+ },
+ {
+  "nombre": "Window Photo Frame with Functional Shutters",
+  "seccion": "Marcos, fotos y nombres",
+  "imagen": "094.png",
+  "archivo": "Window_of_Love_AMS.3mf"
+ },
+ {
+  "nombre": "Gengar TCG Relief Card",
+  "seccion": "Kit cards",
+  "imagen": "034.png",
+  "archivo": "gengarTCG0.4 (1).3mf"
+ },
+ {
+  "nombre": "HOT ROD- KIT CARD (NO AMS",
+  "seccion": "Kit cards",
+  "imagen": "042.png",
+  "archivo": "HotRodBy10xspace_COLORED_final (1).3mf"
+ },
+ {
+  "nombre": "Pokemon #077 - Ponyta Kit Card",
+  "seccion": "Kit cards",
+  "imagen": "067.png",
+  "archivo": "Ponyta Kit Card - All Versions.3mf"
+ },
+ {
+  "nombre": "Pokemon #134 - Vaporeon Kit Card",
+  "seccion": "Kit cards",
+  "imagen": "090.png",
+  "archivo": "Vaporeon+Kit+Card (1).3mf"
+ },
+ {
+  "nombre": "Pokemon #197 - Umbreon kit card",
+  "seccion": "Kit cards",
+  "imagen": "087.png",
+  "archivo": "Umbreon+Kit+Card.3mf"
+ },
+ {
+  "nombre": "Umbreon TCG Card Relief",
+  "seccion": "Kit cards",
+  "imagen": "088.png",
+  "archivo": "umbreonTCG0.4 (1).3mf"
+ },
+ {
+  "nombre": "Black Frieza (NO AMS",
+  "seccion": "Dragon Ball",
+  "imagen": "005.png",
+  "archivo": "Black+Frieza+485mm.3mf"
+ },
+ {
+  "nombre": "Buu cortado",
+  "seccion": "Dragon Ball",
+  "imagen": "010.png",
+  "archivo": "buu cortado.3mf"
+ },
+ {
+  "nombre": "DBZ Kame House Diorama",
+  "seccion": "Dragon Ball",
+  "imagen": "048.png",
+  "archivo": "KAME+HOUSE.3mf"
+ },
+ {
+  "nombre": "Dragon Ball Sparking Zero Logo Display Stand",
+  "seccion": "Dragon Ball",
+  "imagen": "029.png",
+  "archivo": "DragonBall+Sparking+Zero+Logo.3mf"
+ },
+ {
+  "nombre": "Dragon ball Z",
+  "seccion": "Dragon Ball",
+  "imagen": "027.png",
+  "archivo": "dragon+ball (1).3mf"
+ },
+ {
+  "nombre": "Flying Goku Multicolor - Snap-Fit (No Levitation",
+  "seccion": "Dragon Ball",
+  "imagen": "011.png",
+  "archivo": "Cabeza+escala+110+base+version.3mf"
+ },
+ {
+  "nombre": "Goku",
+  "seccion": "Dragon Ball",
+  "imagen": "038.png",
+  "archivo": "goku.3mf"
+ },
+ {
+  "nombre": "Goku pintable",
+  "seccion": "Dragon Ball",
+  "imagen": "036.png",
+  "archivo": "Goku+pintable.3mf"
+ },
+ {
+  "nombre": "Goku Super Saiyan 3 / NO AMS HIGH DETAIL MODEL",
+  "seccion": "Dragon Ball",
+  "imagen": "037.png",
+  "archivo": "goku+ssj3+A1+MINI.3mf"
+ },
+ {
+  "nombre": "Charizard Pokémon Anime Multicolor 3D Print Decor",
+  "seccion": "Pokémon y anime",
+  "imagen": "015.png",
+  "archivo": "Charizard+Cuadro+-+TheAlchemists3D.3mf"
+ },
+ {
+  "nombre": "Figura Gabumon 32 cm",
+  "seccion": "Pokémon y anime",
+  "imagen": "064.png",
+  "archivo": "ok加布兽小号.3mf"
+ },
+ {
+  "nombre": "Figura V-mon (Digimon)",
+  "seccion": "Pokémon y anime",
+  "imagen": "100.png",
+  "archivo": "眼睛一体打印.3mf"
+ },
+ {
+  "nombre": "HexaDex-Umbreon Pokemon",
+  "seccion": "Pokémon y anime",
+  "imagen": "086.png",
+  "archivo": "Umbreon+AMS.3mf"
+ },
+ {
+  "nombre": "Mew Shiny Anime Pokémon Decoración 3D Multicolor",
+  "seccion": "Pokémon y anime",
+  "imagen": "056.png",
+  "archivo": "meow shiny thealchemists 3D.3mf"
+ },
+ {
+  "nombre": "Mewtwo Pokémon Anime Multicolor Gaming Decor",
+  "seccion": "Pokémon y anime",
+  "imagen": "026.png",
+  "archivo": "Cuadro+MEWTWO-TheAlchemists3D.3mf"
+ },
+ {
+  "nombre": "Pokemon Charizard Game Boy",
+  "seccion": "Pokémon y anime",
+  "imagen": "033.png",
+  "archivo": "Gameboy+charizard+3D+-++TheAlchemists3D.3mf"
+ },
+ {
+  "nombre": "Traje navideño de Pikachu",
+  "seccion": "Pokémon y anime",
+  "imagen": "000.png",
+  "archivo": "13cm优化过的鼻子 (1).3mf"
+ },
+ {
+  "nombre": "Umbreon Chibi",
+  "seccion": "Pokémon y anime",
+  "imagen": "061.png",
+  "archivo": "MULTIPART+COMPLETE(4).3mf"
+ },
+ {
+  "nombre": "Snoopy and the Red Baron",
+  "seccion": "Personajes",
+  "imagen": "082.png",
+  "archivo": "Snoopy_boroneRosso.3mf"
+ },
+ {
+  "nombre": "Snoopy y su casa",
+  "seccion": "Personajes",
+  "imagen": "096.png",
+  "archivo": "史努比房子.3mf"
+ },
+ {
+  "nombre": "Envases con tapa",
+  "seccion": "Cajas y contenedores",
+  "imagen": "023.png",
+  "archivo": "ContainerWithLid-+S(Q_Craft).3mf"
+ },
+ {
+  "nombre": "Envases flor con tapa",
+  "seccion": "Cajas y contenedores",
+  "imagen": "032.png",
+  "archivo": "FlowerContainerWithLid(Q_Craft).3mf"
+ },
+ {
+  "nombre": "Love letter box",
+  "seccion": "Cajas y contenedores",
+  "imagen": "030.png",
+  "archivo": "En+letter.3mf"
+ },
+ {
+  "nombre": "Mini Screw Top Potion Bottle",
+  "seccion": "Cajas y contenedores",
+  "imagen": "076.png",
+  "archivo": "Screw+Top+Potion+Bottle+-+Small+-+Round+-+2+Tops.3mf"
+ },
+ {
+  "nombre": "Mountain Dew Folding Door Display Box",
+  "seccion": "Cajas y contenedores",
+  "imagen": "059.png",
+  "archivo": "Moutain+Dew+Box+4+bed+layout+P1-X1-A1+RFM.3mf"
+ },
+ {
+  "nombre": "Paleta para pintar portatil",
+  "seccion": "Cajas y contenedores",
+  "imagen": "068.png",
+  "archivo": "Portable+Palette.3mf"
+ },
+ {
+  "nombre": "Parametric heart box - custom name",
+  "seccion": "Cajas y contenedores",
+  "imagen": "065.png",
+  "archivo": "ParametricHeartBox.3mf"
+ },
+ {
+  "nombre": "Small Travel Container",
+  "seccion": "Cajas y contenedores",
+  "imagen": "077.png",
+  "archivo": "Single+Color.3mf"
+ },
+ {
+  "nombre": "Spiderman Gaming Controller Stand (Xbox/PS5",
+  "seccion": "Cajas y contenedores",
+  "imagen": "024.png",
+  "archivo": "Controller+Stand+_+Spiderman+_+PS5 (1).3mf"
+ },
+ {
+  "nombre": "Spinning Comic Storage Box - 50 Comic Books",
+  "seccion": "Cajas y contenedores",
+  "imagen": "022.png",
+  "archivo": "Comic Box Spinner Complete bambu (1).3mf"
+ },
+ {
+  "nombre": "Base con ranura 1",
+  "seccion": "Hogar, gaming y más",
+  "imagen": "004.png",
+  "archivo": "base_con_ranura 1.3mf"
+ },
+ {
+  "nombre": "BLASTOISE IN SHELL - NO AMS",
+  "seccion": "Hogar, gaming y más",
+  "imagen": "006.png",
+  "archivo": "BLASTOISE SHELL - XPA.3mf"
+ },
+ {
+  "nombre": "Controller Halter GTA 6",
+  "seccion": "Hogar, gaming y más",
+  "imagen": "025.png",
+  "archivo": "controller-halter-gta-6.3mf"
+ },
+ {
+  "nombre": "Dragon Ball Z Logo",
+  "seccion": "Hogar, gaming y más",
+  "imagen": "028.png",
+  "archivo": "Dragon_Ball_Z_Logo.3mf"
+ },
+ {
+  "nombre": "Majingordo cortado",
+  "seccion": "Hogar, gaming y más",
+  "imagen": "055.png",
+  "archivo": "majingordo cortado.3mf"
+ },
+ {
+  "nombre": "Mountain Dew Can Tab Opener/Nail Saver",
+  "seccion": "Hogar, gaming y más",
+  "imagen": "058.png",
+  "archivo": "Mountain-Dew+Canopener.3mf"
+ },
+ {
+  "nombre": "Rompecabezas textura K2Plus",
+  "seccion": "Hogar, gaming y más",
+  "imagen": "073.png",
+  "archivo": "rompecabezas_textura_K2Plus.3mf"
+ }
+]
